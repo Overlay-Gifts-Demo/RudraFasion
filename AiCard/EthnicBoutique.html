@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ethnic Boutique – Sarees, Kurthis & Ethnic Wear</title>
-<meta name="claude:search" content="A bright, animated boutique website for Ethnic Boutique, selling sarees, kurthi sets, kurthas, dress materials, dupattas and bottom wear. Hero has flowing fabric ribbons; below are a category marquee, a filterable collection with search, an AR drive-card section and a contact footer. Looks like a fashion storefront or lookbook.">
+<meta name="x-note" content="A bright, animated boutique website for Ethnic Boutique, selling sarees, kurthi sets, kurthas, dress materials, dupattas and bottom wear. Hero has flowing fabric ribbons; below are a category marquee, a filterable collection with search, an AR drive-card section and a contact footer. Looks like a fashion storefront or lookbook.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
@@ -69,6 +69,7 @@ h2{font-size:clamp(34px,6vw,64px)}
 .card:hover{transform:translateY(-8px) rotate(-.8deg);box-shadow:0 20px 40px -18px rgba(11,60,73,.45)}
 @keyframes pop{from{opacity:0;transform:scale(.92)}}
 .sw{aspect-ratio:4/5;position:relative;overflow:hidden}
+.sw img{width:100%;height:100%;object-fit:cover;display:block}
 .sw::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.35) 50%,transparent 60%);transform:translateX(-120%);transition:transform .9s}
 .card:hover .sw::after{transform:translateX(120%)}
 .card .t{padding:14px 16px 16px}
@@ -160,7 +161,7 @@ footer .row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;m
 <div id="m" aria-hidden="true"><div class="box" role="dialog" aria-modal="true" aria-labelledby="mn">
 <div class="sw" id="ms"></div>
 <div class="info"><small id="mc"></small><h2 id="mn"></h2>
-<p>A handcrafted piece from our collection. Contact the boutique to ask about availability, sizing and price.</p>
+<p id="md"></p>
 <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#contact" id="menq">Ask about this piece</a><button class="btn alt" id="mx">Keep browsing</button></div></div>
 </div></div>
 
@@ -169,8 +170,8 @@ const CATS={saree:'Saree',kurthiset:'Kurthi Set',kurtha:'Kurtha','dress-material
 const PAL=[['#e6397a','#ffb400'],['#2fa678','#0b3c49'],['#ffb400','#e6397a'],['#0b3c49','#2fa678'],['#7b3fe4','#ffb400'],['#ff6a3d','#0b3c49']];
 const NAMES={saree:['Marigold Kanchi','Peacock Silk','Rose Chanderi','Mint Cotton'],kurthiset:['Jaipur Block Set','Lotus Straight Set','Festive Anarkali'],kurtha:['Indigo Kurtha','Sage Linen Kurtha'],'dress-materials':['Ikat Suit Fabric','Bandhani Unstitched','Chikan Material'],dupatta:['Phulkari Dupatta','Banarasi Dupatta'],'bottom-wear':['Cotton Palazzo','Soft Churidar']};
 const pat=['repeating-linear-gradient(45deg,A 0 14px,B 14px 28px)','radial-gradient(circle at 50% 50%,B 0 18%,transparent 19%) 0 0/36px 36px,A','conic-gradient(from 45deg,A 0 25%,B 0 50%,A 0 75%,B 0) 0 0/44px 44px','radial-gradient(circle at 0 100%,B 0 30%,transparent 31%) 0 0/40px 40px,radial-gradient(circle at 100% 0,B 0 30%,transparent 31%) 0 0/40px 40px,A'];
-const ITEMS=[];let n=0;
-Object.entries(NAMES).forEach(([c,list])=>list.forEach(name=>{const p=PAL[n%6];ITEMS.push({name,cat:c,label:CATS[c],bg:pat[n%4].replaceAll('A',p[0]).replaceAll('B',p[1])});n++}));
+const DEMO=[];let ITEMS=[];let n=0;
+Object.entries(NAMES).forEach(([c,list])=>list.forEach(name=>{const p=PAL[n%6];DEMO.push({name,cat:c,label:CATS[c],bg:pat[n%4].replaceAll('A',p[0]).replaceAll('B',p[1])});n++}));
 let cat='all',term='';
 const $=s=>document.querySelector(s);
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -178,19 +179,59 @@ $('#mq').innerHTML=Array(2).fill(Object.values(CATS).map(c=>`<span>${c}</span><s
 $('#chips').innerHTML=['all',...Object.keys(CATS)].map(k=>`<button class="chip${k==='all'?' on':''}" data-c="${k}">${k==='all'?'All':CATS[k]}</button>`).join('');
 function render(){
   const l=ITEMS.filter(i=>(cat==='all'||i.cat===cat)&&(i.name+i.label).toLowerCase().includes(term));
-  $('#grid').innerHTML=l.length?l.map((i,k)=>`<button class="card" style="animation-delay:${Math.min(k*40,400)}ms" data-i="${ITEMS.indexOf(i)}"><div class="sw" style="background:${i.bg}"></div><div class="t"><h3>${esc(i.name)}</h3><small>${i.label}</small></div></button>`).join(''):'<div class="none">Nothing matches yet. Try another word or category.</div>';
+  $('#grid').innerHTML=l.length?l.map((i,k)=>`<button class="card" style="animation-delay:${Math.min(k*40,400)}ms" data-i="${ITEMS.indexOf(i)}"><div class="sw" style="background:${i.bg||'var(--line)'}">${i.img?`<img src="${i.img}" alt="${esc(i.name)}" loading="lazy" referrerpolicy="no-referrer">`:''}</div><div class="t"><h3>${esc(i.name)}</h3><small>${i.label}${i.price?' · '+esc(i.price):''}</small></div></button>`).join(''):'<div class="none">Nothing matches yet. Try another word or category.</div>';
 }
 function setCat(c){cat=c;document.querySelectorAll('.chip').forEach(b=>b.classList.toggle('on',b.dataset.c===c));render()}
 $('#chips').onclick=e=>{const b=e.target.closest('.chip');if(b)setCat(b.dataset.c)};
 $('#q').oninput=e=>{term=e.target.value.trim().toLowerCase();render()};
 document.querySelector('[data-go]').onclick=()=>{setCat('saree');$('#collection').scrollIntoView()};
-$('#grid').onclick=e=>{const c=e.target.closest('.card');if(!c)return;const i=ITEMS[c.dataset.i];$('#ms').style.background=i.bg;$('#mn').textContent=i.name;$('#mc').textContent=i.label;$('#m').classList.add('show');$('#m').setAttribute('aria-hidden','false');$('#mx').focus()};
+$('#grid').onclick=e=>{const c=e.target.closest('.card');if(!c)return;const i=ITEMS[c.dataset.i];$('#ms').style.background=i.bg||'';$('#ms').innerHTML=i.imgL?`<img src="${i.imgL}" alt="${esc(i.name)}" referrerpolicy="no-referrer">`:'';$('#md').textContent=(i.desc||'A handcrafted piece from our collection. Contact the boutique to ask about availability, sizing and price.')+(i.price?' Price: '+i.price+'.':'');$('#mn').textContent=i.name;$('#mc').textContent=i.label;$('#m').classList.add('show');$('#m').setAttribute('aria-hidden','false');$('#mx').focus()};
 const close=()=>{$('#m').classList.remove('show');$('#m').setAttribute('aria-hidden','true')};
 $('#mx').onclick=close;$('#menq').onclick=close;
 $('#m').onclick=e=>{if(e.target.id==='m')close()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 $('#yr').textContent=new Date().getFullYear();
-render();
+
+/* ===== Google Drive + Sheets connection ===== */
+const API_KEY="AIzaSyDu5OfXBM8dvr-mWU4VDnCGP6bnsb2tul8";
+const SHEET_ID="1FBq9zghcHIifZISGnuQYEmK7rL_b0nBkSPh0hOizeMk";
+const FOLDERS={saree:"1EouYmw2sI-DwjfVmG7n5Dm3EX0NB_Tv6",kurthiset:"1IcxjJ7fgqZA0p05CSSmG_BFjbZBY3IQC",kurtha:"1SwZTj5hwX09XKLRPzUS3cGvif8Yxxm9Z","dress-materials":"1mnNFxkqABVSy0wH5VMYaZPG2hUrmLvFR",dupatta:"1N5hADNGDBfwhc-fEqGauEZbznTINA0R0","bottom-wear":"1NVTPM1rjh3SNlaQWFvIIePUe3N92BwK3"};
+const VIDEO_FOLDER="1tNnTwHC_F_OfWe9w6N0EZzB9RZu-UM58"; // used by the AR video (see note)
+async function loadDrive(){
+  const out=[];
+  await Promise.all(Object.entries(FOLDERS).map(async([c,f])=>{
+    const p=new URLSearchParams({q:`'${f}' in parents and mimeType contains 'image/' and trashed=false`,fields:'files(id,name)',pageSize:'100',orderBy:'modifiedTime desc',key:API_KEY});
+    const d=await (await fetch('https://www.googleapis.com/drive/v3/files?'+p)).json();
+    if(d.error)throw new Error(d.error.message);
+    (d.files||[]).forEach(x=>out.push({id:x.id,file:x.name,name:x.name.replace(/\.[^/.]+$/,'').replace(/[-_]/g,' '),cat:c,label:CATS[c],img:`https://drive.google.com/thumbnail?id=${x.id}&sz=w800`,imgL:`https://drive.google.com/thumbnail?id=${x.id}&sz=w1600`}));
+  }));
+  return out;
+}
+async function loadSheet(){
+  try{
+    const d=await (await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}/values/A1:Z1000?key=${API_KEY}`)).json();
+    const v=d.values;if(!v||v.length<2)return{};
+    const h=v[0].map(x=>String(x).trim().toLowerCase());
+    const col=(...n)=>{for(const k of n){const i=h.indexOf(k);if(i>-1)return i}return -1};
+    const key=Math.max(col('file','filename','file name','image','image id','id','code'),0);
+    const nm=col('title','product','product name','name'),pr=col('price','mrp','rate'),ds=col('description','desc','details');
+    const m={};
+    v.slice(1).forEach(r=>{const k=String(r[key]||'').trim().toLowerCase().replace(/\.[^/.]+$/,'');if(!k)return;m[k]={name:nm>-1&&nm!==key?r[nm]:'',price:pr>-1?r[pr]:'',desc:ds>-1?r[ds]:''}});
+    return m;
+  }catch(e){console.warn('Sheet not loaded',e);return{}}
+}
+(async()=>{
+  $('#grid').innerHTML=Array(8).fill('<div class="card"><div class="sw" style="background:var(--line)"></div><div class="t"><h3>&nbsp;</h3></div></div>').join('');
+  try{
+    const [items,sheet]=await Promise.all([loadDrive(),loadSheet()]);
+    items.forEach(i=>{const m=sheet[i.file.toLowerCase().replace(/\.[^/.]+$/,'')]||sheet[i.id.toLowerCase()];if(m){if(m.name)i.name=m.name;i.price=m.price;i.desc=m.desc}});
+    ITEMS=items;
+  }catch(e){
+    console.error('Drive load failed',e);ITEMS=DEMO;
+    setTimeout(()=>{$('#grid').insertAdjacentHTML('afterbegin','<div class="none">Could not reach Google Drive ('+esc(String(e.message))+'). Showing sample pieces.</div>')},50);
+  }
+  render();
+})();
 </script>
 </body>
 </html>
