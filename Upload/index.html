@@ -58,6 +58,10 @@ input:focus,select:focus{border-color:var(--gold)}
 
   <div class="grid">
     <section>
+      <label for="managerPin">MANAGER PIN / PASSWORD</label>
+      <input id="managerPin" type="password" inputmode="numeric" placeholder="Enter manager PIN (e.g., 2027)" autocomplete="off">
+
+      <div style="height:14px"></div>
       <label for="productName">PRODUCT NAME</label>
       <input id="productName" placeholder="E.g., Kanjivaram Silk Saree">
 
@@ -86,7 +90,7 @@ input:focus,select:focus{border-color:var(--gold)}
     <section>
       <div class="info">
         <b>Automatic Drive Routing</b><br>
-        Select a category and every uploaded image is sent to its matching Google Drive folder.<br><br>
+        Enter your manager PIN, select a category, and every uploaded image is sent to its matching Google Drive folder.<br><br>
         <b>Saree</b> → Saree folder<br>
         <b>Kurthiset</b> → Kurthiset folder<br>
         <b>Kurtha</b> → Kurtha folder<br>
@@ -136,7 +140,6 @@ const API_KEY = "AIzaSyDu5OfXBM8dvr-mWU4VDnCGP6bnsb2tul8";
 const IMAGE_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwJjGMDdQdCwujcRljBSYTCvi1LGRP2D-AnF3yA1L-xHSWPKvW9Vsn7A46X-Cgt6Eql/exec";
 const VIDEO_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwJjGMDdQdCwujcRljBSYTCvi1LGRP2D-AnF3yA1L-xHSWPKvW9Vsn7A46X-Cgt6Eql/exec";
 
-// Google Drive Folder IDs
 const AR_VIDEO_FOLDER_ID = "1tNnTwHC_F_OfWe9w6N0EZzB9RZu-UM58";
 
 const FOLDERS = {
@@ -155,6 +158,12 @@ const drop = document.getElementById("drop");
 const filesEl = document.getElementById("files");
 const preview = document.getElementById("preview");
 const statusEl = document.getElementById("status");
+const pinEl = document.getElementById("managerPin");
+
+pinEl.value = sessionStorage.getItem("boutique_manager_pin") || "";
+pinEl.addEventListener("input", () => {
+  sessionStorage.setItem("boutique_manager_pin", pinEl.value.trim());
+});
 
 let selected = [];
 
@@ -186,11 +195,13 @@ function renderPreview() {
     card.className = "preview-item";
 
     const img = document.createElement("img");
-    img.src = URL.createObjectURL(file);
-    img.onload = () => URL.revokeObjectURL(img.src);
+    const objectUrl = URL.createObjectURL(file);
+    img.src = objectUrl;
+    img.onload = () => URL.revokeObjectURL(objectUrl);
 
     const removeBtn = document.createElement("button");
     removeBtn.className = "remove-btn";
+    removeBtn.type = "button";
     removeBtn.innerHTML = "&times;";
     removeBtn.title = "Remove this image";
     removeBtn.onclick = (e) => {
@@ -221,8 +232,10 @@ function readAsDataURL(blob) {
 }
 
 document.getElementById("upload").onclick = async () => {
+  const pin = pinEl.value.trim();
   const name = document.getElementById("productName").value.trim();
   const category = document.getElementById("category").value;
+  if (!pin) return alert("Please enter Manager PIN / Password.");
   if (!name) return alert("Please enter Product Name.");
   if (!category) return alert("Please select Product Category.");
   if (!FOLDERS[category]) return alert("No Google Drive folder has been configured for " + category + ".");
@@ -230,13 +243,15 @@ document.getElementById("upload").onclick = async () => {
 
   const btn = document.getElementById("upload");
   btn.disabled = true;
+  const totalToUpload = selected.length;
 
   try {
-    for (let i = 0; i < selected.length; i++) {
-      statusEl.textContent = `Uploading ${i + 1} of ${selected.length}…`;
+    for (let i = 0; i < totalToUpload; i++) {
+      statusEl.textContent = `Uploading ${i + 1} of ${totalToUpload}…`;
       const data = await readAsDataURL(selected[i]);
       const payload = {
         action: "uploadProductImage",
+        pin,
         folderId: FOLDERS[category],
         category,
         productName: name,
@@ -250,17 +265,23 @@ document.getElementById("upload").onclick = async () => {
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(payload)
       });
-      const result = await res.json();
+      const text = await res.text();
+      let result;
+      try {
+        result = JSON.parse(text);
+      } catch (_) {
+        throw new Error("Non-JSON response from Apps Script. Check deployment access ('Anyone').");
+      }
       if (!result.success) throw new Error(result.error || `Upload failed for ${selected[i].name}`);
     }
-    statusEl.textContent = `✓ ${selected.length} image(s) uploaded to ${category}.`;
+    statusEl.textContent = `✓ ${totalToUpload} image(s) uploaded to ${category}.`;
     selected = [];
     filesEl.value = "";
     preview.innerHTML = "";
   } catch (err) {
     console.error(err);
     statusEl.textContent = "Upload failed: " + err.message;
-    alert("Upload failed. Check Apps Script deployment and permissions.");
+    alert("Upload failed: " + err.message);
   } finally {
     btn.disabled = false;
   }
@@ -344,7 +365,7 @@ function compressVideoFile(file, onProgress) {
       const ctx = canvas.getContext("2d");
 
       const stream = canvas.captureStream(25);
-      
+
       let mimeType = "video/webm;codecs=vp8";
       if (!MediaRecorder.isTypeSupported(mimeType)) {
         mimeType = MediaRecorder.isTypeSupported("video/mp4") ? "video/mp4" : "video/webm";
@@ -352,7 +373,7 @@ function compressVideoFile(file, onProgress) {
 
       const recorder = new MediaRecorder(stream, {
         mimeType: mimeType,
-        videoBitsPerSecond: 800000 
+        videoBitsPerSecond: 800000
       });
 
       const chunks = [];
@@ -401,6 +422,11 @@ function compressVideoFile(file, onProgress) {
 }
 
 uploadVideoBtn.addEventListener("click", async () => {
+  const pin = pinEl.value.trim();
+  if (!pin) {
+    alert("Please enter Manager PIN / Password.");
+    return;
+  }
   if (!selectedVideo) {
     alert("Please select an AR video first.");
     return;
@@ -430,6 +456,7 @@ uploadVideoBtn.addEventListener("click", async () => {
 
     const payload = {
       action: "uploadARVideo",
+      pin,
       folderId: AR_VIDEO_FOLDER_ID,
       fileName: finalFileName,
       mimeType: compressedBlob.type,
@@ -442,7 +469,13 @@ uploadVideoBtn.addEventListener("click", async () => {
       body: JSON.stringify(payload)
     });
 
-    const result = await res.json();
+    const text = await res.text();
+    let result;
+    try {
+      result = JSON.parse(text);
+    } catch (_) {
+      throw new Error("Non-JSON response from Apps Script. Check deployment access ('Anyone').");
+    }
     if (!result.success) throw new Error(result.error || "Server upload failed.");
 
     videoStatus.textContent = `✓ Uploaded successfully (${compressedSizeMB} MB) and logged to Media_Logs.`;
