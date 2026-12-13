@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ethnic Boutique – Sarees, Kurthis & Ethnic Wear</title>
+<meta name="claude:search" content="A bright, animated boutique website for Ethnic Boutique, selling sarees, kurthi sets, kurthas, dress materials, dupattas and bottom wear. Hero has flowing fabric ribbons; below are a category marquee, a filterable collection with search, an AR drive-card section and a contact footer. Looks like a fashion storefront or lookbook.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4faf6;--ink:#0b3c49;--ink2:#476a72;--mari:#ffb400;--pink:#e6397a;--leaf:#2fa678;--card:#fff;--line:rgba(11,60,73,.14);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root:not([data-theme="light"]){color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#08242b;--ink:#eaf6f0;--ink2:#9dbcbc;--card:#0e3540;--line:rgba(234,246,240,.16)}}
+:root[data-theme="dark"]{--bg:#08242b;--ink:#eaf6f0;--ink2:#9dbcbc;--card:#0e3540;--line:rgba(234,246,240,.16)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 'Outfit',sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:'Fraunces',serif;line-height:1.02;margin:0;font-weight:900}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:62px}
+.logo{font-family:'Fraunces',serif;font-weight:900;font-size:22px;text-decoration:none;display:flex;gap:8px;align-items:center}
+.logo i{width:14px;height:14px;border-radius:50% 50% 50% 0;background:var(--pink);display:inline-block;transform:rotate(-45deg)}
+nav a{margin-left:22px;text-decoration:none;font-weight:500;font-size:15px;color:var(--ink2)}
+nav a:hover{color:var(--pink)}
+@media(max-width:640px){nav a:not(.cta){display:none}}
+.cta,.btn{display:inline-block;background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:12px 24px;font:600 15px 'Outfit',sans-serif;text-decoration:none;cursor:pointer;transition:transform .2s,background .2s}
+nav .cta{color:var(--bg);margin-left:22px}
+.btn:hover,.cta:hover{transform:translateY(-2px);background:var(--pink);color:#fff}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.btn.alt:hover{background:var(--mari);border-color:var(--mari);color:#0b3c49}
+/* hero */
+.hero{position:relative;min-height:calc(100svh - 62px);display:flex;align-items:center;overflow:hidden}
+.ribbons{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.hero .wrap{position:relative;z-index:1;padding-top:40px;padding-bottom:40px}
+.hero h1{font-size:clamp(46px,10vw,128px);max-width:9ch;letter-spacing:-.02em}
+.hero h1 span{display:block;overflow:hidden}
+.hero h1 span b{display:block;font-weight:900;transform:translateY(105%);animation:up .9s cubic-bezier(.2,.8,.2,1) forwards}
+.hero h1 span:nth-child(2) b{animation-delay:.12s;font-style:italic;font-weight:500}
+.hero h1 span:nth-child(3) b{animation-delay:.24s}
+@keyframes up{to{transform:none}}
+.hero p{max-width:34ch;font-size:19px;color:var(--ink);margin:22px 0 28px;background:color-mix(in srgb,var(--bg) 70%,transparent);padding:2px 0}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap}
+/* marquee */
+.marq{background:var(--ink);color:var(--bg);overflow:hidden;white-space:nowrap;padding:16px 0;transform:rotate(-1.2deg);margin:-10px -10px 0;position:relative;z-index:2}
+.marq div{display:inline-block;animation:slide 28s linear infinite;font:italic 500 28px 'Fraunces',serif}
+.marq span{margin:0 22px}.marq span:nth-child(even){color:var(--mari)}
+@keyframes slide{to{transform:translateX(-50%)}}
+section{padding:90px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:30px}
+h2{font-size:clamp(34px,6vw,64px)}
+.head p{max-width:40ch;margin:0;color:var(--ink2)}
+/* tools */
+.tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:26px}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0;padding:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 16px;font:500 14px 'Outfit',sans-serif;cursor:pointer;white-space:nowrap;transition:all .2s}
+.chip:hover{border-color:var(--pink)}
+.chip.on{background:var(--pink);border-color:var(--pink);color:#fff}
+#q{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:10px 18px;font:400 15px 'Outfit',sans-serif;width:100%;max-width:240px}
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media(min-width:760px){.grid{grid-template-columns:repeat(3,1fr);gap:22px}}
+@media(min-width:1040px){.grid{grid-template-columns:repeat(4,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px 22px 22px 6px;overflow:hidden;cursor:pointer;text-align:left;padding:0;color:inherit;font:inherit;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;animation:pop .5s both}
+.card:hover{transform:translateY(-8px) rotate(-.8deg);box-shadow:0 20px 40px -18px rgba(11,60,73,.45)}
+@keyframes pop{from{opacity:0;transform:scale(.92)}}
+.sw{aspect-ratio:4/5;position:relative;overflow:hidden}
+.sw::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.35) 50%,transparent 60%);transform:translateX(-120%);transition:transform .9s}
+.card:hover .sw::after{transform:translateX(120%)}
+.card .t{padding:14px 16px 16px}
+.card h3{font-size:20px;font-weight:700}
+.card small{color:var(--ink2);font-size:13px}
+.none{grid-column:1/-1;text-align:center;padding:60px 0;color:var(--ink2);font:italic 22px 'Fraunces',serif}
+/* AR */
+.ar{background:linear-gradient(135deg,var(--leaf),var(--ink));color:#fff;border-radius:36px;padding:48px 28px;display:grid;gap:30px;align-items:center;position:relative;overflow:hidden}
+@media(min-width:800px){.ar{grid-template-columns:1.2fr 1fr;padding:64px}}
+.ar p{max-width:42ch;opacity:.92}
+.scan{width:min(70vw,240px);aspect-ratio:1;margin:auto;position:relative;border-radius:18px;background:rgba(255,255,255,.1)}
+.scan i{position:absolute;width:34px;height:34px;border:4px solid var(--mari)}
+.scan i:nth-child(1){top:0;left:0;border-right:0;border-bottom:0;border-radius:14px 0 0 0}
+.scan i:nth-child(2){top:0;right:0;border-left:0;border-bottom:0;border-radius:0 14px 0 0}
+.scan i:nth-child(3){bottom:0;left:0;border-right:0;border-top:0;border-radius:0 0 0 14px}
+.scan i:nth-child(4){bottom:0;right:0;border-left:0;border-top:0;border-radius:0 0 14px 0}
+.scan::after{content:"";position:absolute;left:8%;right:8%;height:3px;background:var(--mari);box-shadow:0 0 14px var(--mari);animation:ln 2.4s ease-in-out infinite}
+@keyframes ln{0%,100%{top:10%}50%{top:88%}}
+/* why */
+.why{display:grid;gap:18px}
+@media(min-width:800px){.why{grid-template-columns:repeat(3,1fr)}}
+.why div{border-top:4px solid var(--c);padding-top:14px}
+.why h3{font-size:26px;margin-bottom:6px}.why p{margin:0;color:var(--ink2)}
+footer{background:var(--ink);color:var(--bg);padding:60px 0 calc(40px + env(safe-area-inset-bottom,0px));margin-top:40px}
+footer .big{font:900 clamp(40px,10vw,110px)/1 'Fraunces',serif}
+footer .row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:30px;opacity:.8;font-size:14px}
+/* modal */
+#m{position:fixed;inset:0;z-index:50;background:rgba(5,25,30,.7);backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .25s}
+#m.show{opacity:1;pointer-events:auto}
+.box{background:var(--card);border-radius:28px;max-width:760px;width:100%;max-height:90dvh;overflow:auto;display:grid;transform:scale(.9) rotate(-2deg);transition:transform .4s cubic-bezier(.2,1.2,.3,1)}
+#m.show .box{transform:none}
+@media(min-width:700px){.box{grid-template-columns:1fr 1fr}}
+.box .sw{aspect-ratio:1}
+.info{padding:28px;display:flex;flex-direction:column;gap:12px;justify-content:center}
+.info h2{font-size:34px}.info p{margin:0;color:var(--ink2)}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}.ribbons animate{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="logo" href="#top"><i></i>Ethnic Boutique</a>
+<nav><a href="#collection">Collection</a><a href="#ar">AR card</a><a href="#why">Why us</a><a class="cta" href="#contact">Contact</a></nav>
+</div></header>
+
+<main id="top">
+<div class="hero">
+<svg class="ribbons" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<path fill="#ffb400" opacity=".9"><animate attributeName="d" dur="9s" repeatCount="indefinite" values="M0 420 C250 300 450 560 700 430 S1050 300 1200 400 V520 C1000 430 850 600 650 540 S250 400 0 540Z;M0 380 C250 520 450 330 700 470 S1050 520 1200 360 V490 C1000 600 850 440 650 580 S250 560 0 500Z;M0 420 C250 300 450 560 700 430 S1050 300 1200 400 V520 C1000 430 850 600 650 540 S250 400 0 540Z"/></path>
+<path fill="#e6397a" opacity=".9"><animate attributeName="d" dur="11s" repeatCount="indefinite" values="M0 500 C300 400 500 640 760 520 S1050 420 1200 500 V610 C1000 530 850 690 640 640 S300 520 0 630Z;M0 540 C300 650 520 430 760 560 S1050 640 1200 520 V630 C1000 710 850 560 640 670 S300 700 0 600Z;M0 500 C300 400 500 640 760 520 S1050 420 1200 500 V610 C1000 530 850 690 640 640 S300 520 0 630Z"/></path>
+<path fill="#2fa678" opacity=".9"><animate attributeName="d" dur="13s" repeatCount="indefinite" values="M0 300 C300 200 550 420 800 300 S1050 190 1200 270 V350 C1000 290 850 440 650 390 S300 260 0 360Z;M0 330 C300 420 550 230 800 340 S1050 400 1200 290 V380 C1000 440 850 310 650 430 S300 440 0 340Z;M0 300 C300 200 550 420 800 300 S1050 190 1200 270 V350 C1000 290 850 440 650 390 S300 260 0 360Z"/></path>
+<path fill="#0b3c49" opacity=".95"><animate attributeName="d" dur="15s" repeatCount="indefinite" values="M0 620 C300 560 600 700 850 620 S1100 580 1200 620 V700 H0Z;M0 640 C300 700 600 580 850 650 S1100 690 1200 640 V700 H0Z;M0 620 C300 560 600 700 850 620 S1100 580 1200 620 V700 H0Z"/></path>
+</svg>
+<div class="wrap">
+<h1 aria-label="Wear the story, drape the colour"><span><b>Wear</b></span><span><b>the story.</b></span></h1>
+<p>Sarees, kurthi sets, kurthas, dress materials, dupattas and bottom wear, handpicked for every occasion.</p>
+<div class="acts"><a class="btn" href="#collection">Browse the collection</a><button class="btn alt" data-go="saree">See sarees</button></div>
+</div></div>
+
+<div class="marq" aria-hidden="true"><div id="mq"></div></div>
+
+<section id="collection"><div class="wrap">
+<div class="head"><h2>Shop the collection</h2><p>Filter by category or search by name. Tap any piece for details.</p></div>
+<div class="tools">
+<div class="chips" id="chips"></div>
+<input id="q" type="search" placeholder="Search pieces" aria-label="Search pieces">
+</div>
+<div class="grid" id="grid"></div>
+</div></section>
+
+<section id="ar"><div class="wrap">
+<div class="ar">
+<div><h2>Scan the card. Watch it move.</h2><p>Point your camera at our drive card and the latest showcase video plays right on top of it. No app needed.</p><p><a class="btn" style="background:var(--mari);color:#0b3c49" href="#contact">Get a drive card</a></p></div>
+<div class="scan"><i></i><i></i><i></i><i></i></div>
+</div></div></section>
+
+<section id="why" style="padding-top:20px"><div class="wrap">
+<div class="why">
+<div style="--c:var(--mari)"><h3>Fine fabrics</h3><p>Handpicked weaves and textiles, checked before they reach you.</p></div>
+<div style="--c:var(--pink)"><h3>Fresh styles</h3><p>Traditional and contemporary pieces for weddings, festivals and everyday wear.</p></div>
+<div style="--c:var(--leaf)"><h3>Updated often</h3><p>New designs arrive regularly. Check back or scan the card for the latest.</p></div>
+</div></div></section>
+</main>
+
+<footer id="contact"><div class="wrap">
+<div class="big">Visit us.<br>Say hello.</div>
+<div class="row"><span>Ethnic Boutique</span><span>Message us to ask about availability, sizes and prices.</span><span>© <span id="yr"></span> Ethnic Boutique</span></div>
+</div></footer>
+
+<div id="m" aria-hidden="true"><div class="box" role="dialog" aria-modal="true" aria-labelledby="mn">
+<div class="sw" id="ms"></div>
+<div class="info"><small id="mc"></small><h2 id="mn"></h2>
+<p>A handcrafted piece from our collection. Contact the boutique to ask about availability, sizing and price.</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#contact" id="menq">Ask about this piece</a><button class="btn alt" id="mx">Keep browsing</button></div></div>
+</div></div>
+
+<script>
+const CATS={saree:'Saree',kurthiset:'Kurthi Set',kurtha:'Kurtha','dress-materials':'Dress Materials',dupatta:'Dupatta','bottom-wear':'Bottom Wear'};
+const PAL=[['#e6397a','#ffb400'],['#2fa678','#0b3c49'],['#ffb400','#e6397a'],['#0b3c49','#2fa678'],['#7b3fe4','#ffb400'],['#ff6a3d','#0b3c49']];
+const NAMES={saree:['Marigold Kanchi','Peacock Silk','Rose Chanderi','Mint Cotton'],kurthiset:['Jaipur Block Set','Lotus Straight Set','Festive Anarkali'],kurtha:['Indigo Kurtha','Sage Linen Kurtha'],'dress-materials':['Ikat Suit Fabric','Bandhani Unstitched','Chikan Material'],dupatta:['Phulkari Dupatta','Banarasi Dupatta'],'bottom-wear':['Cotton Palazzo','Soft Churidar']};
+const pat=['repeating-linear-gradient(45deg,A 0 14px,B 14px 28px)','radial-gradient(circle at 50% 50%,B 0 18%,transparent 19%) 0 0/36px 36px,A','conic-gradient(from 45deg,A 0 25%,B 0 50%,A 0 75%,B 0) 0 0/44px 44px','radial-gradient(circle at 0 100%,B 0 30%,transparent 31%) 0 0/40px 40px,radial-gradient(circle at 100% 0,B 0 30%,transparent 31%) 0 0/40px 40px,A'];
+const ITEMS=[];let n=0;
+Object.entries(NAMES).forEach(([c,list])=>list.forEach(name=>{const p=PAL[n%6];ITEMS.push({name,cat:c,label:CATS[c],bg:pat[n%4].replaceAll('A',p[0]).replaceAll('B',p[1])});n++}));
+let cat='all',term='';
+const $=s=>document.querySelector(s);
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('#mq').innerHTML=Array(2).fill(Object.values(CATS).map(c=>`<span>${c}</span><span>✦</span>`).join('')).join('');
+$('#chips').innerHTML=['all',...Object.keys(CATS)].map(k=>`<button class="chip${k==='all'?' on':''}" data-c="${k}">${k==='all'?'All':CATS[k]}</button>`).join('');
+function render(){
+  const l=ITEMS.filter(i=>(cat==='all'||i.cat===cat)&&(i.name+i.label).toLowerCase().includes(term));
+  $('#grid').innerHTML=l.length?l.map((i,k)=>`<button class="card" style="animation-delay:${Math.min(k*40,400)}ms" data-i="${ITEMS.indexOf(i)}"><div class="sw" style="background:${i.bg}"></div><div class="t"><h3>${esc(i.name)}</h3><small>${i.label}</small></div></button>`).join(''):'<div class="none">Nothing matches yet. Try another word or category.</div>';
+}
+function setCat(c){cat=c;document.querySelectorAll('.chip').forEach(b=>b.classList.toggle('on',b.dataset.c===c));render()}
+$('#chips').onclick=e=>{const b=e.target.closest('.chip');if(b)setCat(b.dataset.c)};
+$('#q').oninput=e=>{term=e.target.value.trim().toLowerCase();render()};
+document.querySelector('[data-go]').onclick=()=>{setCat('saree');$('#collection').scrollIntoView()};
+$('#grid').onclick=e=>{const c=e.target.closest('.card');if(!c)return;const i=ITEMS[c.dataset.i];$('#ms').style.background=i.bg;$('#mn').textContent=i.name;$('#mc').textContent=i.label;$('#m').classList.add('show');$('#m').setAttribute('aria-hidden','false');$('#mx').focus()};
+const close=()=>{$('#m').classList.remove('show');$('#m').setAttribute('aria-hidden','true')};
+$('#mx').onclick=close;$('#menq').onclick=close;
+$('#m').onclick=e=>{if(e.target.id==='m')close()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+$('#yr').textContent=new Date().getFullYear();
+render();
+</script>
+</body>
+</html>
