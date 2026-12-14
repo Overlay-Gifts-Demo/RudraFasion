@@ -84,7 +84,7 @@ footer a:hover{color:var(--ink)}
 .fl{font:400 26px 'Bodoni Moda',serif;letter-spacing:.3em;text-transform:uppercase;color:var(--ink)!important}
 .copy{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;color:var(--mute)}
 /* detail */
-#pd{position:fixed;inset:0;z-index:60;background:#fff;display:grid;grid-template-rows:auto 1fr;opacity:0;visibility:hidden;transform:translateY(24px);transition:opacity .45s,transform .45s,visibility .45s}
+#pd{position:fixed;inset:0;z-index:75;background:#fff;display:grid;grid-template-rows:auto 1fr;opacity:0;visibility:hidden;transform:translateY(24px);transition:opacity .45s,transform .45s,visibility .45s}
 #pd.show{opacity:1;visibility:visible;transform:none}
 .pdh{display:flex;justify-content:space-between;padding:18px 22px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;border-bottom:1px solid var(--line)}
 .pdb{display:grid;overflow:auto}
@@ -169,6 +169,46 @@ body{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}
 #toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translate(-50%,14px);background:var(--ink);color:#fff;padding:11px 22px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:90;white-space:nowrap}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 @media(max-width:799px){.bn{height:78svh;margin-top:44px}.sl .tx{bottom:56px}}
+
+.views{display:flex;gap:6px;flex-wrap:wrap}
+.views button{font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:8px 14px;border:1px solid var(--line);color:var(--mute);border-radius:99px;transition:all .25s}
+.views button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.views button[data-v=look]{border-color:var(--gold);color:var(--gold)}.views button[data-v=look]:hover{background:var(--gold);color:#fff}
+.bar{flex-wrap:wrap;gap:12px}
+@media(max-width:799px){.views{order:3;width:100%}}
+.grid.mosaic{display:block;column-count:2;column-gap:6px;padding:0 6px}
+@media(min-width:800px){.grid.mosaic{column-count:3}}@media(min-width:1100px){.grid.mosaic{column-count:4}}
+.grid.mosaic .p{break-inside:avoid;margin-bottom:6px;display:block}
+.grid.mosaic .p:nth-child(5n+2) .im{aspect-ratio:4/5}
+.grid.mosaic .p:nth-child(5n+3) .im{aspect-ratio:2/3}
+.grid.mosaic .p:nth-child(5n+4) .im{aspect-ratio:1/1}
+.grid.mosaic .p:nth-child(5n) .im{aspect-ratio:5/7}
+.grid.mosaic .none{column-span:all}
+.p .im::after{content:"View";position:absolute;left:0;right:0;bottom:0;padding:12px;text-align:center;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#fff;background:linear-gradient(0deg,rgba(0,0,0,.45),transparent);transform:translateY(100%);transition:transform .4s;z-index:2}
+@media(hover:hover){.p:hover .im::after{transform:none}}
+#lb{position:fixed;inset:0;z-index:65;background:#000;color:#fff;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+#lb.show{opacity:1;visibility:visible}
+.lbs{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;overscroll-behavior:contain}
+.lbs::-webkit-scrollbar{display:none}
+.lsl{height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;position:relative;overflow:hidden;background:#2a2622}
+.lsl .ph{position:absolute;inset:0;background:center/cover;transform:scale(1.14);transition:transform 6s cubic-bezier(.2,.7,.2,1)}
+.lsl.on .ph{transform:scale(1)}
+.lsl::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.7),transparent 55%)}
+.lsl .tx{position:absolute;z-index:2;left:clamp(22px,5vw,64px);right:22px;bottom:calc(44px + env(safe-area-inset-bottom,0px))}
+.lsl .tx>*{opacity:0;transform:translateY(26px)}
+.lsl.on .tx>*{opacity:1;transform:none;transition:opacity .8s,transform .8s}
+.lsl.on .tx>:nth-child(2){transition-delay:.12s}.lsl.on .tx>:nth-child(3){transition-delay:.24s}
+.lsl .no{font:italic 400 15px 'Bodoni Moda',serif;letter-spacing:.2em}
+.lsl h3{font:400 clamp(36px,8vw,96px)/1 'Bodoni Moda',serif;text-transform:capitalize;margin:8px 0 6px;max-width:14ch}
+.lsl .ct{font-size:12px;letter-spacing:.2em;text-transform:uppercase;opacity:.85}
+.lsl .acts{display:flex;gap:12px;align-items:center;margin-top:22px}
+.lsl .hrt{position:static;color:#fff;text-shadow:none;border:1px solid rgba(255,255,255,.7);border-radius:50%;width:48px;height:48px;font-size:22px}
+.lsl .hrt.on{color:#ff6b61;border-color:#ff6b61}
+.lsl .shop:hover{background:#fff;color:var(--ink)}
+.lbh{position:absolute;z-index:6;top:calc(18px + env(safe-area-inset-top,0px));left:22px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;text-shadow:0 0 10px rgba(0,0,0,.5)}
+.lbx{position:absolute;z-index:6;top:calc(12px + env(safe-area-inset-top,0px));right:16px;color:#fff;border:1px solid rgba(255,255,255,.6);padding:9px 18px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;background:rgba(0,0,0,.25);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.lbd{position:absolute;z-index:6;right:14px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:7px}
+.lbd i{width:3px;height:14px;background:rgba(255,255,255,.35);transition:all .3s}.lbd i.on{background:#fff;height:26px}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}.p{opacity:1;transform:none}}
 </style>
 </head>
@@ -192,8 +232,8 @@ body{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}
 <section class="sec"><h2 class="h2">Find your style</h2><p class="qs">What are you dressing for?</p><div class="occ" id="occ"></div><div class="res" id="res"></div></section>
 
 <section class="sec" id="shop"><h2 class="h2">The collection</h2>
-<div class="bar"><span id="count"></span><button class="vt" id="vt">Large view</button><label>Sort&nbsp;<select id="sort"><option value="new">Newest</option><option value="az">Name A–Z</option><option value="za">Name Z–A</option></select></label></div>
-<div class="grid" id="grid"></div></section>
+<div class="bar"><span id="count"></span><div class="views" id="views"><button data-v="mosaic" class="on">Mosaic</button><button data-v="grid">Grid</button><button data-v="look">Lookbook</button></div><label>Sort&nbsp;<select id="sort"><option value="new">Newest</option><option value="az">Name A–Z</option><option value="za">Name Z–A</option></select></label></div>
+<div class="grid mosaic" id="grid"></div></section>
 
 </main>
 
@@ -217,6 +257,7 @@ body{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}
 <div class="pi"><small>Ethnic Boutique</small><h2 id="pn"></h2><div class="pr" id="pp"></div><p id="pdsc"></p><a class="dark" id="penq" href="#contact">Enquire about this piece</a><button class="ghost" id="psh">Share this piece</button><div id="more"></div></div></div>
 </div>
 
+<div id="lb" aria-hidden="true" role="dialog" aria-label="Lookbook"><div class="lbh">Lookbook</div><button class="lbx" id="lbx">Close</button><div class="lbd" id="lbd"></div><div class="lbs" id="lbs"></div></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
 /* ===== CONFIG ===== */
@@ -270,7 +311,7 @@ function render(){buildSheet();
   let l=ITEMS.filter(i=>(cat==='all'||(cat==='saved'?saved.has(K(i)):i.cat===cat))&&(i.name+i.label).toLowerCase().includes(term));
   if(sortBy==='az')l.sort((a,b)=>a.name.localeCompare(b.name));
   if(sortBy==='za')l.sort((a,b)=>b.name.localeCompare(a.name));
-  $('#count').textContent=l.length+' piece'+(l.length===1?'':'s');
+  VIS=l;$('#count').textContent=l.length+' piece'+(l.length===1?'':'s');
   $('#grid').innerHTML=l.length?l.map(i=>`<div class="p" role="button" tabindex="0" data-i="${ITEMS.indexOf(i)}"><div class="im">${(i.rank===0)?'<span class="tag">New</span>':''}${imgHTML(i)}<button class="hrt${saved.has(K(i))?' on':''}" data-h="${esc(K(i))}" aria-label="Save to favourites">${saved.has(K(i))?'♥':'♡'}</button></div><div class="meta"><span>${esc(i.name)}</span><span>${i.price?esc(i.price):esc(i.label)}</span></div></div>`).join(''):'<div class="none">'+(cat==='saved'?'Tap the heart on any piece to save it here.':'No pieces found. Try another word or category.')+'</div>';
   document.querySelectorAll('.p').forEach(p=>io.observe(p));
 }
@@ -284,9 +325,9 @@ function openPd(it){cur=it;
   $('#pn').textContent=cur.name;$('#pc').textContent=cur.label;$('#pp').textContent=cur.price||'';
   $('#pdsc').textContent=cur.desc||'Message the boutique to ask about availability, sizing and price.';
   $('#pd').classList.add('show');$('#pd').setAttribute('aria-hidden','false');document.body.style.overflow='hidden';$('#px').focus();related()}
-function closePd(){$('#pd').classList.remove('show');$('#pd').setAttribute('aria-hidden','true');document.body.style.overflow=''}
+function closePd(){$('#pd').classList.remove('show');$('#pd').setAttribute('aria-hidden','true');document.body.style.overflow=$('#lb').classList.contains('show')?'hidden':''}
 $('#px').onclick=closePd;
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){closePd();closeSheet()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closePd();closeSheet();closeLook()}});
 $('#penq').onclick=e=>{closePd();if(WHATSAPP_NUMBER&&cur){e.preventDefault();window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Hi, I am interested in "'+cur.name+'" ('+cur.label+').')}`,'_blank','noopener')}};
 
 /* ===== Mobile behaviour ===== */
@@ -299,7 +340,27 @@ function closeSheet(){$('#sheet').classList.remove('show');$('#sheet').setAttrib
 $('#sheet').onclick=e=>{if(e.target.id==='sheet')closeSheet()};
 function toggleSearch(){const sp=$('#sp');sp.classList.toggle('open');if(sp.classList.contains('open')){$('#q').focus();document.querySelector('header').classList.remove('hide')}else{$('#q').blur()}}
 $('#sb').onclick=toggleSearch;
-$('#vt').onclick=()=>{const one=$('#grid').classList.toggle('one');$('#vt').textContent=one?'Compact view':'Large view'};
+let VIS=[];
+$('#views').onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;if(v==='look'){openLook();return}
+  document.querySelectorAll('#views button').forEach(x=>x.classList.toggle('on',x===b));$('#grid').classList.toggle('mosaic',v==='mosaic')};
+let lio=null;
+function openLook(){
+  if(!VIS.length){toast('No pieces to show yet');return}
+  const L=VIS.slice(0,60);
+  $('#lbs').innerHTML=L.map((it,k)=>`<section class="lsl" data-k="${k}"><div class="ph" style="${it.imgL?`background-image:url('${it.imgL}')`:`background:${it.bg}`}"></div><div class="tx"><div class="no">${String(k+1).padStart(2,'0')} / ${String(L.length).padStart(2,'0')}</div><h3>${esc(it.name)}</h3><div class="ct">${esc(it.label)}${it.price?' · '+esc(it.price):''}</div><div class="acts"><a class="shop" data-o="${ITEMS.indexOf(it)}" href="#">View details</a><button class="hrt${saved.has(K(it))?' on':''}" data-h="${esc(K(it))}" aria-label="Save to favourites">${saved.has(K(it))?'♥':'♡'}</button></div></div></section>`).join('');
+  $('#lbd').innerHTML=L.length<=14?L.map(()=>'<i></i>').join(''):'';
+  $('#lb').classList.add('show');$('#lb').setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+  const sc=$('#lbs');sc.scrollTop=0;
+  if(lio)lio.disconnect();
+  lio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');document.querySelectorAll('#lbd i').forEach((d,j)=>d.classList.toggle('on',j==e.target.dataset.k))}else e.target.classList.remove('on')}),{root:sc,threshold:.6});
+  sc.querySelectorAll('.lsl').forEach(x=>lio.observe(x));
+}
+function closeLook(){$('#lb').classList.remove('show');$('#lb').setAttribute('aria-hidden','true');if(!$('#pd').classList.contains('show'))document.body.style.overflow=''}
+$('#lbx').onclick=closeLook;
+$('#lbs').addEventListener('click',e=>{
+  const h=e.target.closest('.hrt');if(h){toggleSave(h.dataset.h,h);return}
+  const o=e.target.closest('[data-o]');if(o){e.preventDefault();e.stopPropagation();openPd(ITEMS[o.dataset.o])}
+});
 function tabOn(t){document.querySelectorAll('.tabbar button').forEach(b=>b.classList.toggle('on',b.dataset.t===t))}
 document.querySelectorAll('.tabbar button').forEach(b=>b.onclick=()=>{
   const t=b.dataset.t;
