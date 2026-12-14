@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ethnic Boutique</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--in:#141030;--in2:#251f5c;--ra:#e0316e;--ha:#f6b81a;--wh:#fff8ef;--mu:#6c6788;--lav:#efeaff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--wh);color:var(--in);font:400 15px/1.55 'Figtree',sans-serif;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,h4{font-family:'Rozha One',serif;font-weight:400;margin:0}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--ra);outline-offset:3px}
+.btn{display:inline-block;background:var(--ha);color:var(--in);padding:14px 30px;border-radius:99px;font-weight:600;font-size:14px;letter-spacing:.04em;transition:transform .25s,background .25s;cursor:pointer}
+.btn:hover{transform:translateY(-3px) rotate(-1deg);background:#fff}
+.btn.dk{background:var(--in);color:#fff}.btn.dk:hover{background:var(--ra)}
+.btn.out{background:transparent;border:2px solid currentColor}
+.h2{font-size:clamp(36px,7vw,76px);line-height:1;text-align:center;padding:0 20px}
+.sub{text-align:center;margin:14px auto 34px;max-width:42ch;opacity:.8;padding:0 20px}
+section{position:relative}
+/* curtain */
+#cur{position:fixed;inset:0;z-index:200;pointer-events:none}
+#cur i{position:absolute;top:0;bottom:0;width:50.5%;background:repeating-linear-gradient(90deg,rgba(0,0,0,.28) 0 3px,transparent 3px 34px),linear-gradient(180deg,var(--ra),#9c1850);transition:transform 1.5s cubic-bezier(.77,0,.18,1) .9s}
+#cur i:first-child{left:0}#cur i:last-child{right:0}
+#cur.go i:first-child{transform:translateX(-102%)}#cur.go i:last-child{transform:translateX(102%)}
+#cur b{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font:400 clamp(34px,9vw,92px)/1 'Rozha One',serif;color:var(--ha);transition:opacity .6s .4s;padding:0 20px}
+#cur.go b{opacity:0}
+/* hero */
+.hero{min-height:100svh;background:radial-gradient(ellipse at 50% 28%,#2f2780,var(--in) 66%);color:#fff;overflow:hidden;display:flex;align-items:flex-end;padding:0 22px calc(120px + env(safe-area-inset-bottom,0px))}
+.hbig{position:absolute;left:0;right:0;top:9svh;text-align:center;font:400 clamp(64px,19vw,280px)/.82 'Rozha One',serif;color:transparent;-webkit-text-stroke:1.5px rgba(246,184,26,.5);pointer-events:none}
+.sun{position:absolute;left:calc(50% + var(--sx));top:13svh;width:min(86vw,560px);aspect-ratio:1;border-radius:50%;background:var(--ha);transform:translateX(-50%);--sx:0px}
+.arches{position:absolute;inset:0;--mx:0;--my:0;--sx:0px}
+.pl{position:absolute;width:var(--w);left:calc(50% - var(--w)/2 + var(--x) + var(--sx));top:var(--t);transform:translate3d(calc(var(--mx)*var(--d)*1px),calc(var(--my)*var(--d)*1px),0);transition:transform .25s ease-out}
+.ar{aspect-ratio:3/4;border-radius:999px 999px 0 0;background:var(--in2) center/cover;position:relative;animation:bob 7s ease-in-out infinite,rise 1.3s cubic-bezier(.2,.7,.2,1) calc(1.5s + var(--k)*.18s) backwards}
+.ar::before{content:"";position:absolute;inset:-10px;border:2px solid var(--ha);border-radius:999px 999px 0 0;opacity:.85}
+.pl:nth-child(1){--w:min(52vw,340px);--x:0px;--t:17svh;--d:14;--k:0}
+.pl:nth-child(2){--w:min(30vw,210px);--x:calc(-1*min(33vw,330px));--t:36svh;--d:30;--k:1}
+.pl:nth-child(3){--w:min(34vw,240px);--x:min(33vw,300px);--t:28svh;--d:24;--k:2}
+.pl:nth-child(2) .ar{animation-delay:-2s,calc(1.5s + .18s)}.pl:nth-child(3) .ar{animation-delay:-4s,calc(1.5s + .36s)}
+@keyframes bob{50%{transform:translateY(-14px)}}
+@keyframes rise{from{opacity:0;transform:translateY(80px)}}
+.hin{position:relative;z-index:3;max-width:520px;text-shadow:0 2px 18px rgba(0,0,0,.45)}
+.hin h1{font-size:clamp(46px,9vw,112px);line-height:.95;margin-bottom:16px;animation:rise 1.2s 1.9s cubic-bezier(.2,.7,.2,1) backwards}
+.hin p{margin:0 0 24px;font-size:17px;max-width:30ch;animation:rise 1.2s 2.05s cubic-bezier(.2,.7,.2,1) backwards}
+.hin .btn{animation:rise 1.2s 2.2s cubic-bezier(.2,.7,.2,1) backwards}
+@media(min-width:900px){.sun,.arches{--sx:min(18vw,260px)}.pl:nth-child(3){--x:min(30vw,340px)}}
+/* marquee */
+.mq{background:var(--ha);overflow:hidden;white-space:nowrap;padding:16px 0;transform:rotate(-1.5deg);margin:-14px -10px 0;position:relative;z-index:4}
+.mq div{display:inline-block;animation:mqs 30s linear infinite;font:400 clamp(28px,5vw,48px) 'Rozha One',serif;color:transparent;-webkit-text-stroke:1.3px var(--in)}
+.mq span{margin:0 22px}.mq span:nth-child(even){color:var(--ra);-webkit-text-stroke:0}
+@keyframes mqs{to{transform:translateX(-50%)}}
+/* rail */
+.railsec{background:var(--in);color:#fff;padding:100px 0 60px}
+.railwrap{overflow-x:auto;scrollbar-width:none;padding:6px 0 22px;scroll-snap-type:x proximity}
+.railwrap::-webkit-scrollbar{display:none}
+.railin{position:relative;display:flex;gap:16px;padding:0 24px;width:max-content;margin:0 auto}
+.railin::before{content:"";position:absolute;left:0;right:0;top:20px;height:7px;border-radius:4px;background:linear-gradient(180deg,#f0e2b0,#8e7a3c 60%,#d9c47c);box-shadow:0 8px 16px rgba(0,0,0,.5)}
+.hang{position:relative;width:min(46vw,210px);flex:none;padding-top:8px;transform-origin:50% 24px;animation:sway 5s ease-in-out infinite;animation-delay:calc(var(--i)*-.7s);cursor:pointer;scroll-snap-align:center;text-align:center}
+.hang svg{display:block;margin:0 auto;width:46px;height:32px;stroke:#f0e2b0;fill:none;stroke-width:2.5;stroke-linejoin:round}
+.hang .im{aspect-ratio:3/4;border-radius:999px 999px 6px 6px;background:var(--in2) center/cover;border:3px solid #fff;margin-top:-3px}
+.hang span{display:block;margin-top:10px;font-size:13px;text-transform:capitalize}
+@keyframes sway{0%,100%{transform:rotate(-2.2deg)}50%{transform:rotate(2.2deg)}}
+@keyframes swayh{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+.railwrap.moving .hang,.hang:hover,.hang:active{animation:swayh 1.1s ease-in-out infinite}
+/* rooms */
+.rooms{background:var(--ha);padding:100px 0 70px}
+.doors{display:flex;gap:18px;overflow-x:auto;padding:10px 24px 26px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.doors::-webkit-scrollbar{display:none}
+@media(min-width:1100px){.doors{justify-content:center}}
+.door{flex:0 0 min(62vw,250px);scroll-snap-align:center;text-align:center}
+.arc{position:relative;aspect-ratio:3/4.3;border-radius:999px 999px 0 0;overflow:hidden;background:var(--in) center/cover;border:5px solid var(--in);transition:transform .6s}
+.door.open .arc,.door:hover .arc{transform:translateY(-8px)}
+.arc::before,.arc::after{content:"";position:absolute;top:0;bottom:0;width:50.5%;z-index:2;background:repeating-linear-gradient(90deg,rgba(0,0,0,.25) 0 2px,transparent 2px 22px),linear-gradient(180deg,var(--ra),#a21b55);transition:transform 1.1s cubic-bezier(.7,0,.2,1)}
+.arc::before{left:0}.arc::after{right:0}
+.door.open .arc::before,.door:hover .arc::before{transform:translateX(-101%)}
+.door.open .arc::after,.door:hover .arc::after{transform:translateX(101%)}
+.door b{display:block;font:400 28px 'Rozha One',serif;margin-top:16px}
+.door small{opacity:.75}
+/* board */
+.boardsec{background:var(--lav);padding:100px 20px 80px;text-align:center}
+.tray{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 16px;scrollbar-width:none;max-width:900px;margin:0 auto}
+.tray::-webkit-scrollbar{display:none}
+.tray button{flex:0 0 72px;aspect-ratio:3/4;border-radius:999px 999px 4px 4px;background:var(--in2) center/cover;border:2px solid #fff;box-shadow:0 8px 14px -8px rgba(20,16,48,.6);transition:transform .2s}
+.tray button:active,.tray button:hover{transform:translateY(-6px) rotate(-3deg)}
+.board{position:relative;height:min(72svh,620px);max-width:900px;margin:0 auto;border-radius:26px;background:#fff radial-gradient(circle,#cfc6ee 1.5px,transparent 1.7px) 0 0/22px 22px;border:2px dashed #b3a8e6;overflow:hidden;touch-action:pan-y}
+.board:empty::before{content:"Tap a piece above to pin it here";position:absolute;inset:0;display:grid;place-items:center;color:var(--mu);font:400 22px 'Rozha One',serif;padding:20px}
+.pin{position:absolute;width:min(34%,170px);touch-action:none;cursor:grab;transform:rotate(var(--r));filter:drop-shadow(0 14px 14px rgba(20,16,48,.3));animation:drop .5s cubic-bezier(.3,1.5,.5,1)}
+@keyframes drop{from{opacity:0;transform:translateY(-60px) rotate(0)}}
+.pin .im{aspect-ratio:3/4;border-radius:999px 999px 4px 4px;background:center/cover;border:4px solid #fff;pointer-events:none}
+.pin::before{content:"";position:absolute;left:50%;top:-8px;width:44px;height:16px;margin-left:-22px;background:rgba(246,184,26,.8);z-index:2;transform:rotate(-4deg)}
+.pin button{position:absolute;right:-6px;top:-6px;width:28px;height:28px;border-radius:50%;background:var(--in);color:#fff;font-size:12px;z-index:3}
+.bact{display:flex;gap:10px;justify-content:center;margin-top:20px;flex-wrap:wrap}
+/* shop */
+.shop{padding:100px 0 140px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:0 20px 20px;max-width:1300px;margin:0 auto}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:1 1 100%}
+.chips::-webkit-scrollbar{display:none}
+.chip{border:2px solid var(--in);border-radius:99px;padding:8px 16px;font-size:13px;font-weight:500;white-space:nowrap;transition:all .2s}
+.chip.on{background:var(--in);color:#fff}.chip:hover{border-color:var(--ra)}
+#q{flex:1;min-width:150px;border:2px solid var(--in);border-radius:99px;padding:10px 18px;font:inherit;background:transparent;color:var(--in);outline:0}
+#q:focus{border-color:var(--ra)}
+#count{font-size:13px;color:var(--mu)}
+.grid{column-count:2;column-gap:12px;padding:0 12px;max-width:1300px;margin:0 auto}
+@media(min-width:800px){.grid{column-count:3;column-gap:18px}}@media(min-width:1100px){.grid{column-count:4}}
+.p{break-inside:avoid;display:block;margin-bottom:22px;text-align:left;cursor:pointer;width:100%}
+.p .im{position:relative;aspect-ratio:3/4;border-radius:999px 999px 8px 8px;background:var(--lav) center/cover;overflow:hidden;transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .3s ease-out,box-shadow .3s}
+.p:nth-child(5n+2) .im{aspect-ratio:4/5}.p:nth-child(5n+3) .im{aspect-ratio:2/3}.p:nth-child(5n+4) .im{aspect-ratio:1/1.1}
+.p:hover .im{box-shadow:0 20px 30px -18px rgba(20,16,48,.6)}
+.p .m{display:flex;justify-content:space-between;gap:8px;padding:10px 6px 0;font-weight:500;text-transform:capitalize}
+.p .m span:last-child{color:var(--mu);font-weight:400;white-space:nowrap}
+.hrt{position:absolute;right:50%;margin-right:-20px;bottom:10px;z-index:3;width:40px;height:40px;border-radius:50%;background:#fff;color:var(--in);font-size:20px;box-shadow:0 6px 12px -4px rgba(0,0,0,.4)}
+.hrt.on{background:var(--ra);color:#fff;animation:beat .45s}@keyframes beat{50%{transform:scale(1.35)}}
+.none{column-span:all;text-align:center;font:400 24px 'Rozha One',serif;padding:60px 20px}
+/* footer */
+footer{background:var(--in);color:#fff;padding:90px 22px calc(130px + env(safe-area-inset-bottom,0px));overflow:hidden;text-align:center}
+.fbig{font:400 clamp(44px,13vw,200px)/.9 'Rozha One',serif;background:linear-gradient(90deg,var(--ha),var(--ra),var(--ha));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 6s linear infinite}
+@keyframes flow{to{background-position:-200% 0}}
+footer p{max-width:44ch;margin:24px auto;opacity:.8}
+/* dock */
+.dock{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:50;display:flex;background:rgba(20,16,48,.93);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:99px;padding:5px;box-shadow:0 16px 30px -10px rgba(0,0,0,.6);transition:transform .4s}
+.dock a{padding:11px 13px;border-radius:99px;color:#fff;font-size:12.5px;font-weight:500;white-space:nowrap;transition:background .3s,color .3s}
+.dock a.on{background:var(--ha);color:var(--in);font-weight:600}
+@media(min-width:600px){.dock a{padding:12px 20px;font-size:14px}}
+/* product */
+#pd{position:fixed;inset:0;z-index:90;background:var(--wh);display:grid;grid-template-rows:auto 1fr;opacity:0;visibility:hidden;transform:translateY(30px);transition:opacity .45s,transform .45s,visibility .45s}
+#pd.show{opacity:1;visibility:visible;transform:none}
+.pdh{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;font-weight:600}
+.pdb{display:grid;overflow:auto;padding:0 20px 120px;gap:24px;align-content:start}
+@media(min-width:800px){.pdb{grid-template-columns:1fr 1fr;align-items:center;padding:0 clamp(20px,6vw,90px) 40px;overflow:hidden}}
+.pbig{aspect-ratio:3/4;max-height:74svh;width:min(100%,520px);margin:0 auto;border-radius:999px 999px 10px 10px;background:var(--lav) center/cover;border:6px solid var(--in)}
+.pi{display:flex;flex-direction:column;gap:12px}
+.pi small{letter-spacing:.2em;text-transform:uppercase;color:var(--ra);font-weight:600;font-size:11px}
+.pi h2{font-size:clamp(34px,5vw,60px);line-height:1;text-transform:capitalize}
+.pi p{margin:0;color:var(--mu);max-width:44ch}.pi .pr{font-size:20px;font-weight:600}
+.pa{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.more{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin-top:6px}
+.more .t{flex:0 0 84px;text-align:center;font-size:11px;cursor:pointer}
+.more .t i{display:block;aspect-ratio:3/4;border-radius:999px 999px 4px 4px;background:var(--lav) center/cover;margin-bottom:4px}
+#toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom,0px));transform:translate(-50%,14px);background:var(--ra);color:#fff;padding:11px 22px;border-radius:99px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:300;white-space:nowrap}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}#cur{display:none}}
+</style>
+</head>
+<body>
+<div id="cur"><i></i><i></i><b>Ethnic<br>Boutique</b></div>
+
+<section class="hero" id="top">
+  <div class="hbig" aria-hidden="true">ETHNIC<br>BOUTIQUE</div>
+  <div class="sun" aria-hidden="true"></div>
+  <div class="arches" id="arches" aria-hidden="true">
+    <div class="pl"><div class="ar" id="a1"></div></div>
+    <div class="pl"><div class="ar" id="a2"></div></div>
+    <div class="pl"><div class="ar" id="a3"></div></div>
+  </div>
+  <div class="hin"><h1>Wear the<br>story.</h1><p>Sarees, kurthis, dupattas and more. Step inside and look around.</p><a class="btn" href="#rail">Walk in</a></div>
+</section>
+
+<div class="mq" aria-hidden="true"><div id="mq"></div></div>
+
+<section class="railsec" id="rail">
+  <h2 class="h2">The rail</h2>
+  <p class="sub">Swipe along the rail. Tap a piece to take it off the hanger.</p>
+  <div class="railwrap" id="rw"><div class="railin" id="hangers"></div></div>
+</section>
+
+<section class="rooms" id="rooms">
+  <h2 class="h2">Step into a room</h2>
+  <p class="sub">Every category has its own door. Slide across and watch them open.</p>
+  <div class="doors" id="doors"></div>
+</section>
+
+<section class="boardsec" id="board">
+  <h2 class="h2">Build your look</h2>
+  <p class="sub">Pin pieces to the board, drag them around, then send your look to us.</p>
+  <div class="tray" id="tray"></div>
+  <div class="board" id="bd"></div>
+  <div class="bact"><button class="btn dk" id="bshare">Send this look</button><button class="btn out" id="bclear">Clear board</button></div>
+</section>
+
+<section class="shop" id="shop">
+  <h2 class="h2">The collection</h2>
+  <p class="sub">Everything in one place. Filter, search and save your favourites.</p>
+  <div class="tools"><div class="chips" id="chips"></div><input id="q" type="search" placeholder="Search pieces" aria-label="Search pieces"><span id="count"></span></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<footer id="contact">
+  <div class="fbig">Ethnic<br>Boutique</div>
+  <p>Message us to ask about availability, sizes and prices. Visit the boutique and see the fabrics in person.</p>
+  <a class="btn" id="fwa" href="#top">Chat with us</a>
+</footer>
+
+<nav class="dock" id="dock" aria-label="Sections">
+  <a href="#rail" data-s="rail">Rail</a><a href="#rooms" data-s="rooms">Rooms</a><a href="#board" data-s="board">Look</a><a href="#shop" data-s="shop">Shop</a><a href="#shop" id="dsv" data-saved="1">♡ 0</a>
+</nav>
+
+<div id="pd" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="pn">
+  <div class="pdh"><span>Ethnic Boutique</span><button id="px" class="btn out" style="padding:8px 18px">Close</button></div>
+  <div class="pdb"><div class="pbig" id="pimg"></div>
+    <div class="pi"><small id="pc"></small><h2 id="pn"></h2><div class="pr" id="pp"></div><p id="pdsc"></p>
+      <div class="pa"><button class="btn dk" id="padd">Add to my look</button><a class="btn" id="penq" href="#contact">Enquire</a><button class="btn out" id="psh">Share</button></div>
+      <div id="more"></div></div></div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ===== CONFIG ===== */
+const API_KEY="AIzaSyDu5OfXBM8dvr-mWU4VDnCGP6bnsb2tul8";
+const SHEET_ID="1FBq9zghcHIifZISGnuQYEmK7rL_b0nBkSPh0hOizeMk";
+const WHATSAPP_NUMBER=""; // e.g. "919876543210"
+const FOLDERS={saree:"1EouYmw2sI-DwjfVmG7n5Dm3EX0NB_Tv6",kurthiset:"1IcxjJ7fgqZA0p05CSSmG_BFjbZBY3IQC",kurtha:"1SwZTj5hwX09XKLRPzUS3cGvif8Yxxm9Z","dress-materials":"1mnNFxkqABVSy0wH5VMYaZPG2hUrmLvFR",dupatta:"1N5hADNGDBfwhc-fEqGauEZbznTINA0R0","bottom-wear":"1NVTPM1rjh3SNlaQWFvIIePUe3N92BwK3"};
+const CATS={saree:"Saree",kurthiset:"Kurthi Set",kurtha:"Kurtha","dress-materials":"Dress Materials",dupatta:"Dupatta","bottom-wear":"Bottom Wear"};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TONES=['#e0316e','#f6b81a','#251f5c','#1f8a70','#c2185b','#7b3fe4'];
+let ITEMS=[],cat='all',term='',cur=null,saved=new Set();
+try{saved=new Set(JSON.parse(localStorage.getItem('eb_saved')||'[]'))}catch(e){}
+const K=i=>i.id||i.name;
+const bg=(i,big)=>i.img?`background-image:url('${big?i.imgL:i.img}')`:`background:${i.bg}`;
+const DEMO=[];Object.keys(CATS).forEach((c,k)=>['Edition one','Edition two','Edition three'].forEach((n,j)=>DEMO.push({name:CATS[c]+' '+n,cat:c,label:CATS[c],bg:TONES[(k+j)%6]})));
+
+/* ===== Drive + Sheets ===== */
+async function loadDrive(){
+  const out=[];
+  await Promise.all(Object.entries(FOLDERS).map(async([c,f])=>{
+    const p=new URLSearchParams({q:`'${f}' in parents and mimeType contains 'image/' and trashed=false`,fields:'files(id,name)',pageSize:'100',orderBy:'modifiedTime desc',key:API_KEY});
+    const d=await (await fetch('https://www.googleapis.com/drive/v3/files?'+p)).json();
+    if(d.error)throw new Error(d.error.message);
+    (d.files||[]).forEach((x,k)=>out.push({id:x.id,file:x.name,rank:k,name:x.name.replace(/\.[^/.]+$/,'').replace(/[-_]/g,' '),cat:c,label:CATS[c],img:`https://drive.google.com/thumbnail?id=${x.id}&sz=w800`,imgL:`https://drive.google.com/thumbnail?id=${x.id}&sz=w1600`}));
+  }));
+  return out;
+}
+async function loadSheet(){
+  try{
+    const d=await (await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}/values/A1:Z1000?key=${API_KEY}`)).json();
+    const v=d.values;if(!v||v.length<2)return{};
+    const h=v[0].map(x=>String(x).trim().toLowerCase());
+    const col=(...n)=>{for(const k of n){const i=h.indexOf(k);if(i>-1)return i}return -1};
+    const key=Math.max(col('file','filename','file name','image','image id','id','code'),0);
+    const nm=col('title','product','product name','name'),pr=col('price','mrp','rate'),ds=col('description','desc','details'),m={};
+    v.slice(1).forEach(r=>{const k=String(r[key]||'').trim().toLowerCase().replace(/\.[^/.]+$/,'');if(k)m[k]={name:nm>-1&&nm!==key?r[nm]:'',price:pr>-1?r[pr]:'',desc:ds>-1?r[ds]:''}});
+    return m;
+  }catch(e){console.warn('Sheet not loaded',e);return{}}
+}
+
+/* ===== helpers ===== */
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),1800)}
+function waLink(text){return 'https://wa.me/'+(WHATSAPP_NUMBER||'')+'?text='+encodeURIComponent(text)}
+function updSaved(){$('#dsv').textContent='♡ '+saved.size;const b=$('#svb');if(b)b.textContent='♡ Saved ('+saved.size+')'}
+function toggleSave(k,btn){
+  if(saved.has(k)){saved.delete(k);toast('Removed from saved')}else{saved.add(k);toast('Saved to favourites')}
+  try{localStorage.setItem('eb_saved',JSON.stringify([...saved]))}catch(e){}
+  btn.classList.toggle('on',saved.has(k));btn.textContent=saved.has(k)?'♥':'♡';updSaved();if(cat==='saved')render();
+}
+
+/* ===== curtain + hero ===== */
+const cur_=$('#cur');
+setTimeout(()=>cur_.classList.add('go'),150);setTimeout(()=>cur_.remove(),2800);
+$('#mq').innerHTML=Array(2).fill(Object.values(CATS).map(c=>`<span>${c}</span><span>✺</span>`).join('')).join('');
+$('#top').addEventListener('pointermove',e=>{const b=e.currentTarget.getBoundingClientRect();const a=$('#arches');a.style.setProperty('--mx',((e.clientX-b.left)/b.width*2-1).toFixed(3));a.style.setProperty('--my',((e.clientY-b.top)/b.height*2-1).toFixed(3))});
+
+/* ===== builders ===== */
+function pick(c){return ITEMS.find(i=>i.cat===c&&i.img)||ITEMS.find(i=>i.cat===c)||ITEMS[0]}
+function buildHero(){['saree','kurthiset','dupatta'].forEach((c,k)=>{const it=pick(c);if(it)$('#a'+(k+1)).style.cssText=bg(it,true)})}
+function buildRail(){
+  let l=ITEMS.filter(i=>i.img).slice(0,14);if(l.length<4)l=ITEMS.slice(0,14);
+  const hook='<svg viewBox="0 0 46 32"><path d="M23 15V10a4.5 4.5 0 1 0-4.5-4.5M23 15L3 29h40z"/></svg>';
+  $('#hangers').innerHTML=l.map((it,i)=>`<div class="hang" style="--i:${i}" data-o="${ITEMS.indexOf(it)}" role="button" tabindex="0">${hook}<div class="im" style="${bg(it)}"></div><span>${esc(it.name)}</span></div>`).join('');
+  let mt;$('#rw').addEventListener('scroll',()=>{$('#rw').classList.add('moving');clearTimeout(mt);mt=setTimeout(()=>$('#rw').classList.remove('moving'),350)},{passive:true});
+}
+function buildDoors(){
+  $('#doors').innerHTML=Object.keys(CATS).map(c=>{const it=pick(c)||{bg:'#251f5c'};const n=ITEMS.filter(i=>i.cat===c).length;return `<button class="door" data-c="${c}"><div class="arc" style="${bg(it)}"></div><b>${CATS[c]}</b><small>${n} piece${n===1?'':'s'}</small></button>`}).join('');
+  if(matchMedia('(hover:none)').matches){const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('open',e.isIntersecting)),{threshold:.85});document.querySelectorAll('.door').forEach(d=>io.observe(d))}
+}
+function buildTray(){
+  let l=ITEMS.filter(i=>i.img).slice(0,16);if(l.length<4)l=ITEMS.slice(0,16);
+  $('#tray').innerHTML=l.map(it=>`<button data-b="${ITEMS.indexOf(it)}" style="${bg(it)}" aria-label="Pin ${esc(it.name)}"></button>`).join('');
+}
+const tabs=['all',...Object.keys(CATS),'saved'];
+$('#chips').innerHTML=tabs.map(k=>`<button class="chip${k==='all'?' on':''}" data-c="${k}"${k==='saved'?' id="svb"':''}>${k==='all'?'All':k==='saved'?'':CATS[k]}</button>`).join('');
+updSaved();
+function setCat(c,go){cat=c;document.querySelectorAll('.chip').forEach(b=>b.classList.toggle('on',b.dataset.c===c));render();if(go)$('#shop').scrollIntoView({behavior:'smooth'})}
+function render(){
+  const l=ITEMS.filter(i=>(cat==='all'||(cat==='saved'?saved.has(K(i)):i.cat===cat))&&(i.name+i.label).toLowerCase().includes(term));
+  $('#count').textContent=l.length+' piece'+(l.length===1?'':'s');
+  $('#grid').innerHTML=l.length?l.map(i=>`<div class="p" role="button" tabindex="0" data-o="${ITEMS.indexOf(i)}"><div class="im" style="${bg(i)}"><button class="hrt${saved.has(K(i))?' on':''}" data-h="${esc(K(i))}" aria-label="Save to favourites">${saved.has(K(i))?'♥':'♡'}</button></div><div class="m"><span>${esc(i.name)}</span><span>${i.price?esc(i.price):esc(i.label)}</span></div></div>`).join(''):'<div class="none">'+(cat==='saved'?'Tap the heart on any piece to save it here.':'Nothing found. Try another word or room.')+'</div>';
+}
+$('#q').oninput=e=>{term=e.target.value.trim().toLowerCase();render()};
+
+/* ===== product page ===== */
+function openPd(it){
+  cur=it;$('#pimg').style.cssText=bg(it,true);$('#pn').textContent=it.name;$('#pc').textContent=it.label;$('#pp').textContent=it.price||'';
+  $('#pdsc').textContent=it.desc||'Message the boutique to ask about availability, sizing and price.';
+  const l=ITEMS.filter(i=>i.cat===it.cat&&i!==it).slice(0,8);
+  $('#more').innerHTML=l.length?'<h4 style="font-size:20px;margin:14px 0 8px">More from this room</h4><div class="more">'+l.map(x=>`<div class="t" data-o="${ITEMS.indexOf(x)}"><i style="${bg(x)}"></i>${esc(x.name)}</div>`).join('')+'</div>':'';
+  $('#pd').classList.add('show');$('#pd').setAttribute('aria-hidden','false');document.body.style.overflow='hidden';$('.pdb').scrollTop=0;
+}
+function closePd(){$('#pd').classList.remove('show');$('#pd').setAttribute('aria-hidden','true');document.body.style.overflow=''}
+$('#px').onclick=closePd;
+$('#padd').onclick=()=>{closePd();addPin(cur);$('#board').scrollIntoView({behavior:'smooth'})};
+$('#penq').onclick=e=>{closePd();if(WHATSAPP_NUMBER&&cur){e.preventDefault();window.open(waLink('Hi, I am interested in "'+cur.name+'" ('+cur.label+').'),'_blank','noopener')}};
+$('#psh').onclick=async()=>{const d={title:cur.name,text:cur.name+' at Ethnic Boutique',url:location.href};try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(d.url);toast('Link copied')}}catch(e){}};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePd()});
+
+/* ===== look board ===== */
+let zc=10;const bd=$('#bd');
+function addPin(it){
+  if(!it)return;if(bd.querySelectorAll('.pin').length>=6){toast('Board is full. Remove a piece first');return}
+  const el=document.createElement('div');el.className='pin';el.title=it.name;
+  const w=bd.clientWidth,h=bd.clientHeight;
+  el.style.left=(8+Math.random()*w*.48)+'px';el.style.top=(10+Math.random()*h*.32)+'px';el.style.setProperty('--r',(Math.random()*14-7).toFixed(1)+'deg');el.style.zIndex=++zc;
+  el.innerHTML=`<div class="im" style="${bg(it)}"></div><button aria-label="Remove from board">✕</button>`;
+  bd.appendChild(el);toast('Pinned to your board');
+}
+let drag=null;
+bd.addEventListener('pointerdown',e=>{const p=e.target.closest('.pin');if(!p||e.target.closest('button'))return;drag={p,dx:e.clientX-p.offsetLeft,dy:e.clientY-p.offsetTop};p.style.zIndex=++zc;p.setPointerCapture(e.pointerId);p.style.cursor='grabbing'});
+bd.addEventListener('pointermove',e=>{if(!drag)return;const p=drag.p;p.style.left=Math.max(-p.offsetWidth*.25,Math.min(bd.clientWidth-p.offsetWidth*.75,e.clientX-drag.dx))+'px';p.style.top=Math.max(-10,Math.min(bd.clientHeight-p.offsetHeight*.7,e.clientY-drag.dy))+'px'});
+['pointerup','pointercancel'].forEach(t=>bd.addEventListener(t,()=>{if(drag){drag.p.style.cursor='';drag=null}}));
+bd.addEventListener('click',e=>{const b=e.target.closest('.pin button');if(b)b.parentNode.remove()});
+$('#bclear').onclick=()=>{bd.innerHTML=''};
+$('#bshare').onclick=async()=>{
+  const n=[...bd.querySelectorAll('.pin')].map(p=>p.title);
+  if(!n.length){toast('Pin a few pieces first');return}
+  const t='Hi Ethnic Boutique! Here is my look:\n- '+n.join('\n- ')+'\nCould you share availability and prices?';
+  window.open(waLink(t),'_blank','noopener');
+};
+
+/* ===== global clicks ===== */
+document.addEventListener('click',e=>{
+  const h=e.target.closest('.hrt');if(h){toggleSave(h.dataset.h,h);return}
+  const b=e.target.closest('[data-b]');if(b){addPin(ITEMS[b.dataset.b]);return}
+  const o=e.target.closest('[data-o]');if(o){openPd(ITEMS[o.dataset.o]);return}
+  const c=e.target.closest('[data-c]');if(c){setCat(c.dataset.c,true)}
+  if(e.target.closest('[data-saved]')){e.preventDefault();setCat('saved',true)}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'){const o=e.target.closest&&e.target.closest('.hang,.p');if(o)o.click()}});
+$('#fwa').onclick=e=>{if(WHATSAPP_NUMBER){e.preventDefault();window.open(waLink('Hi Ethnic Boutique!'),'_blank','noopener')}};
+
+/* ===== tilt on cards (mouse) ===== */
+$('#grid').addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const im=e.target.closest&&e.target.closest('.p .im');if(!im)return;const b=im.getBoundingClientRect();im.style.setProperty('--rx',(-((e.clientY-b.top)/b.height-.5)*10)+'deg');im.style.setProperty('--ry',(((e.clientX-b.left)/b.width-.5)*12)+'deg')});
+$('#grid').addEventListener('pointerout',e=>{const im=e.target.closest&&e.target.closest('.p .im');if(im&&!im.contains(e.relatedTarget)){im.style.setProperty('--rx','0deg');im.style.setProperty('--ry','0deg')}});
+
+/* ===== dock highlight ===== */
+const secs=['rail','rooms','board','shop'];
+addEventListener('scroll',()=>{let a='';secs.forEach(s=>{if($('#'+s).getBoundingClientRect().top<innerHeight*.45)a=s});document.querySelectorAll('.dock a[data-s]').forEach(x=>x.classList.toggle('on',x.dataset.s===a))},{passive:true});
+
+/* ===== load ===== */
+(async()=>{
+  $('#grid').innerHTML='<div class="none">Opening the boutique…</div>';
+  let err=null;
+  try{
+    const [items,sheet]=await Promise.all([loadDrive(),loadSheet()]);
+    items.forEach(i=>{const m=sheet[i.file.toLowerCase().replace(/\.[^/.]+$/,'')]||sheet[i.id.toLowerCase()];if(m){if(m.name)i.name=m.name;i.price=m.price;i.desc=m.desc}});
+    ITEMS=items;
+  }catch(e){console.error('Drive load failed',e);err=e;ITEMS=DEMO}
+  buildHero();buildRail();buildDoors();buildTray();render();
+  if(err)$('#grid').insertAdjacentHTML('afterbegin','<div class="none">Could not reach Google Drive ('+esc(err.message)+'). Showing sample pieces.</div>');
+})();
+</script>
+</body>
+</html>
