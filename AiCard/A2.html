@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ethnic Boutique</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;0,700;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111;--mute:#777;--line:#e4e1dc;--bg:#fff;--stone:#f4f2ee;--gold:#a8864a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 14px/1.6 'Jost',sans-serif;letter-spacing:.02em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.ann{background:var(--ink);color:#fff;text-align:center;font-size:11px;letter-spacing:.18em;text-transform:uppercase;padding:9px 12px}
+header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:14px 22px 6px}
+.logo{font:400 clamp(20px,3.4vw,30px)/1 'Bodoni Moda',serif;letter-spacing:.32em;text-transform:uppercase;text-align:center;padding-left:.32em}
+.tools{display:flex;justify-content:flex-end;gap:20px;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.tools input{border:0;border-bottom:1px solid var(--ink);background:transparent;font:inherit;width:0;padding:0;transition:width .4s,padding .4s;outline:0;color:var(--ink)}
+.tools input.open{width:min(160px,30vw);padding:0 4px}
+.cats{display:flex;justify-content:center;gap:30px;overflow-x:auto;scrollbar-width:none;padding:8px 22px 12px}
+.cats::-webkit-scrollbar{display:none}
+.cats button{font-size:12px;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;color:var(--mute);padding-bottom:4px;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
+.cats button:hover,.cats button.on{color:var(--ink);border-color:var(--ink)}
+@media(max-width:700px){.cats{justify-content:flex-start;gap:22px}}
+/* hero */
+.hero{position:relative;height:calc(92svh - 110px);min-height:460px;background:#d9d2c7;overflow:hidden;color:#fff}
+.hero .bg{position:absolute;inset:0;background-size:cover;background-position:center top;transform:scale(1.12);animation:settle 2.4s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes settle{to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.55),rgba(0,0,0,0) 55%)}
+.hero .in{position:absolute;z-index:2;left:clamp(22px,5vw,64px);right:22px;bottom:clamp(28px,7vh,70px)}
+.hero small{font-size:11px;letter-spacing:.3em;text-transform:uppercase;display:block;margin-bottom:14px;opacity:0;animation:fade 1s .6s forwards}
+.hero h1{font:400 clamp(40px,8.5vw,118px)/.95 'Bodoni Moda',serif;margin:0 0 26px;max-width:12ch;letter-spacing:-.01em;opacity:0;transform:translateY(24px);animation:rise 1.2s .8s cubic-bezier(.2,.7,.2,1) forwards}
+.hero h1 i{font-style:italic}
+.hero .shop{opacity:0;animation:fade 1s 1.3s forwards}
+@keyframes rise{to{opacity:1;transform:none}}@keyframes fade{to{opacity:1}}
+.shop{display:inline-block;border:1px solid currentColor;padding:13px 34px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;transition:background .3s,color .3s}
+.hero .shop:hover{background:#fff;color:var(--ink)}
+/* shelves */
+.sec{padding:80px 0 20px}
+.h2{font:400 clamp(26px,4vw,44px)/1.1 'Bodoni Moda',serif;text-align:center;margin:0 0 36px;letter-spacing:.02em}
+.rail{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 6px}
+.rail::-webkit-scrollbar{display:none}
+.tile{flex:0 0 min(62vw,300px);scroll-snap-align:start;cursor:pointer}
+.tile .im{aspect-ratio:3/4;background:var(--stone) center/cover;overflow:hidden;position:relative}
+.tile .im div{position:absolute;inset:0;background:center/cover;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.tile:hover .im div{transform:scale(1.06)}
+.tile span{display:block;margin-top:12px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;text-align:center}
+/* grid */
+.bar{display:flex;justify-content:space-between;align-items:center;padding:0 22px 16px;font-size:12px;color:var(--mute);letter-spacing:.1em;text-transform:uppercase}
+.bar select{border:0;background:transparent;font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--ink);cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 4px;padding:0 4px}
+@media(min-width:800px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1100px){.grid{grid-template-columns:repeat(4,1fr)}}
+.p{text-align:left;opacity:0;transform:translateY(18px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.p.in{opacity:1;transform:none}
+.p .im{aspect-ratio:3/4;background:var(--stone);overflow:hidden;position:relative}
+.p .im img,.p .im i{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.p .im i{display:block}
+.p:hover .im img,.p:hover .im i{transform:scale(1.05)}
+.p .tag{position:absolute;left:10px;top:10px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;background:#fff;padding:3px 8px;z-index:2}
+.p .meta{padding:10px 8px 26px;display:flex;justify-content:space-between;gap:10px;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.p .meta span:last-child{color:var(--mute);white-space:nowrap}
+.none{grid-column:1/-1;text-align:center;padding:80px 20px;font:italic 400 22px 'Bodoni Moda',serif}
+.sk .im{animation:pulse 1.4s infinite}@keyframes pulse{50%{opacity:.5}}
+/* AR */
+.ar{background:var(--ink);color:#fff;margin-top:70px;display:grid;gap:40px;padding:80px 22px;align-items:center}
+@media(min-width:800px){.ar{grid-template-columns:1.3fr 1fr;padding:100px clamp(22px,8vw,120px)}}
+.ar h2{font:400 clamp(30px,5vw,60px)/1.05 'Bodoni Moda',serif;margin:0 0 18px}
+.ar p{max-width:42ch;color:#bbb;margin:0 0 26px}
+.fr{width:min(60vw,220px);aspect-ratio:1;margin:auto;position:relative;border:1px solid #444}
+.fr::before{content:"";position:absolute;left:0;right:0;height:1px;background:var(--gold);box-shadow:0 0 12px var(--gold);animation:sc 2.8s ease-in-out infinite}
+@keyframes sc{0%,100%{top:6%}50%{top:94%}}
+/* footer */
+footer{padding:64px 22px calc(40px + env(safe-area-inset-bottom,0px));display:grid;gap:36px;font-size:12px}
+@media(min-width:800px){footer{grid-template-columns:1.4fr 1fr 1fr;padding-left:clamp(22px,8vw,120px);padding-right:clamp(22px,8vw,120px)}}
+footer h4{margin:0 0 14px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;font-size:11px}
+footer a,footer p{display:block;margin:0 0 8px;color:var(--mute);cursor:pointer}
+footer a:hover{color:var(--ink)}
+.fl{font:400 26px 'Bodoni Moda',serif;letter-spacing:.3em;text-transform:uppercase;color:var(--ink)!important}
+.copy{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;color:var(--mute)}
+/* detail */
+#pd{position:fixed;inset:0;z-index:75;background:#fff;display:grid;grid-template-rows:auto 1fr;opacity:0;visibility:hidden;transform:translateY(24px);transition:opacity .45s,transform .45s,visibility .45s}
+#pd.show{opacity:1;visibility:visible;transform:none}
+.pdh{display:flex;justify-content:space-between;padding:18px 22px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;border-bottom:1px solid var(--line)}
+.pdb{display:grid;overflow:auto}
+@media(min-width:800px){.pdb{grid-template-columns:1.2fr 1fr;overflow:hidden}.pdb>*{overflow:auto}}
+.pdb .big{background:var(--stone) center/contain no-repeat;min-height:60vh}
+.pdb .big.cv{background-size:cover}
+.pi{padding:40px clamp(22px,5vw,70px);display:flex;flex-direction:column;justify-content:center;gap:14px}
+.pi small{letter-spacing:.2em;text-transform:uppercase;color:var(--mute);font-size:11px}
+.pi h2{font:400 clamp(28px,3.6vw,44px)/1.1 'Bodoni Moda',serif;margin:0;text-transform:capitalize}
+.pi .pr{font-size:18px}.pi p{color:var(--mute);margin:0;max-width:46ch}
+.dark{background:var(--ink);color:#fff;padding:15px 30px;letter-spacing:.2em;text-transform:uppercase;font-size:12px;text-align:center;transition:background .3s}
+.dark:hover{background:var(--gold)}
+.sp{overflow:hidden;max-height:0;transition:max-height .35s}
+.sp.open{max-height:64px;border-top:1px solid var(--line)}
+.sp input{width:100%;border:0;background:transparent;font:300 16px 'Jost',sans-serif;padding:18px 22px;outline:0;color:var(--ink)}
+header{transition:transform .35s}header.hide{transform:translateY(-101%)}
+body{-webkit-tap-highlight-color:transparent}
+.p:active,.tile:active{opacity:.85}
+.tabbar,.vt{display:none}
+.sheet{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.45);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.sheet.show{opacity:1;visibility:visible}
+.pane{position:absolute;left:0;right:0;bottom:0;max-width:560px;margin:auto;background:#fff;border-radius:20px 20px 0 0;padding:10px 0 calc(18px + env(safe-area-inset-bottom,0px));transform:translateY(100%);transition:transform .45s cubic-bezier(.2,.8,.2,1);max-height:82svh;overflow:auto}
+.sheet.show .pane{transform:none}
+.grab{width:42px;height:4px;border-radius:4px;background:#ccc;margin:4px auto 10px}
+.pane h3{font:400 22px 'Bodoni Moda',serif;margin:6px 24px 8px}
+.pane button{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:54px;padding:0 24px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;border-bottom:1px solid var(--line);text-align:left}
+.pane button.on{font-weight:500}.pane button span{color:var(--mute)}
+@media(hover:none){.p:hover .im img,.p:hover .im i,.tile:hover .im div{transform:none}}
+@media(max-width:799px){
+body{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}
+.tabbar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.97);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabbar button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 0 9px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);transition:color .2s,transform .15s}
+.tabbar button:active{transform:scale(.92)}.tabbar button.on{color:var(--ink)}
+.tabbar svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.tools{display:none}.top{grid-template-columns:1fr;padding:12px 16px 2px}.top>span{display:none}
+.cats{padding:8px 16px 12px;scroll-snap-type:x proximity}.cats button{padding:6px 2px 8px;scroll-snap-align:center}
+.hero{height:calc(100svh - 148px);min-height:420px}
+.sec{padding:52px 0 8px}.h2{margin-bottom:26px}
+.vt{display:inline-block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);border:1px solid var(--line);padding:7px 14px;border-radius:99px}
+.bar{gap:10px}.bar label{margin-left:auto}
+.grid.one{grid-template-columns:1fr}.grid.one .p .meta{font-size:13px;padding:12px 14px 30px}
+.pdb{display:block;overflow:auto}.pdb .big{height:70svh;min-height:0}
+.pi{padding:24px 20px 110px}
+.pi .dark{position:fixed;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:5}
+.ar{margin-top:44px;padding:60px 20px}.shop{padding:15px 34px}
+}
+
+.ann span{display:inline-block;transition:opacity .4s,transform .4s}.ann span.out{opacity:0;transform:translateY(-6px)}
+.bn{position:relative;margin-top:56px;height:min(76svh,580px);overflow:hidden;background:var(--stone)}
+.bn .sl{position:absolute;inset:0;opacity:0;transition:opacity 1s;color:#fff}.bn .sl.on{opacity:1;z-index:1}
+.sl .ph{position:absolute;inset:0;background:center/cover;transform:scale(1.12);transition:transform 6s linear}.sl.on .ph{transform:scale(1)}
+.sl::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.55),transparent 60%)}
+.sl .tx{position:absolute;z-index:2;left:clamp(22px,5vw,64px);right:22px;bottom:64px;opacity:0;transform:translateY(22px)}
+.sl.on .tx{opacity:1;transform:none;transition:opacity .9s .4s,transform .9s .4s}
+.tx h3{font:400 clamp(34px,6vw,80px)/1 'Bodoni Moda',serif;margin:0 0 22px}
+.tx p{margin:0 0 10px;font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+.sl .shop:hover{background:#fff;color:var(--ink)}
+.dots{position:absolute;z-index:3;left:clamp(22px,5vw,64px);right:clamp(22px,5vw,64px);bottom:26px;display:flex;gap:6px}
+.dots i{flex:1;height:2px;background:rgba(255,255,255,.35);position:relative;overflow:hidden;cursor:pointer;padding:0}
+.dots i b{position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:left}
+.dots i.on b{animation:fill 5s linear forwards}.dots i.done b{transform:none}
+@keyframes fill{to{transform:scaleX(1)}}
+.mq{background:var(--stone);overflow:hidden;white-space:nowrap;padding:18px 0;margin-top:56px;border-block:1px solid var(--line)}
+.mq div{display:inline-block;animation:mqs 32s linear infinite;font:italic 400 clamp(22px,4vw,36px) 'Bodoni Moda',serif}
+.mq span{margin:0 26px}.mq span:nth-child(even){color:var(--gold);font-style:normal}
+@keyframes mqs{to{transform:translateX(-50%)}}
+.qs{text-align:center;color:var(--mute);margin:-20px 20px 22px}
+.occ{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:0 20px;margin-bottom:26px}
+.occ button{border:1px solid var(--ink);padding:13px 22px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;transition:background .25s,color .25s}
+.occ button.on,.occ button:hover{background:var(--ink);color:#fff}
+.res{display:flex;gap:6px;justify-content:center;padding:0 6px}
+.res .tile{flex:0 0 min(44vw,240px);animation:popin .7s both}.res .tile:nth-child(2){animation-delay:.12s}
+@keyframes popin{from{opacity:0;transform:translateY(22px)}}
+.p{cursor:pointer}
+.hrt{position:absolute;right:4px;top:2px;z-index:3;font-size:22px;width:42px;height:42px;color:#111;text-shadow:0 0 8px #fff;transition:transform .2s}
+.hrt.on{color:#b3261e;animation:beat .45s}@keyframes beat{50%{transform:scale(1.45)}}
+.ghost{border:1px solid var(--ink);padding:14px;letter-spacing:.2em;text-transform:uppercase;font-size:12px}
+.mh{font:400 20px 'Bodoni Moda',serif;margin:26px 0 0}
+.more{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-top:12px}
+.more .tile{flex:0 0 100px}.more .tile span{font-size:10px;letter-spacing:.06em;margin-top:6px}
+.tile span{padding:0 4px}
+#toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translate(-50%,14px);background:var(--ink);color:#fff;padding:11px 22px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:90;white-space:nowrap}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:799px){.bn{height:78svh;margin-top:44px}.sl .tx{bottom:56px}}
+
+.views{display:flex;gap:6px;flex-wrap:wrap}
+.views button{font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:8px 14px;border:1px solid var(--line);color:var(--mute);border-radius:99px;transition:all .25s}
+.views button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.views button[data-v=look]{border-color:var(--gold);color:var(--gold)}.views button[data-v=look]:hover{background:var(--gold);color:#fff}
+.bar{flex-wrap:wrap;gap:12px}
+@media(max-width:799px){.views{order:3;width:100%}}
+.grid.mosaic{display:block;column-count:2;column-gap:6px;padding:0 6px}
+@media(min-width:800px){.grid.mosaic{column-count:3}}@media(min-width:1100px){.grid.mosaic{column-count:4}}
+.grid.mosaic .p{break-inside:avoid;margin-bottom:6px;display:block}
+.grid.mosaic .p:nth-child(5n+2) .im{aspect-ratio:4/5}
+.grid.mosaic .p:nth-child(5n+3) .im{aspect-ratio:2/3}
+.grid.mosaic .p:nth-child(5n+4) .im{aspect-ratio:1/1}
+.grid.mosaic .p:nth-child(5n) .im{aspect-ratio:5/7}
+.grid.mosaic .none{column-span:all}
+.p .im::after{content:"View";position:absolute;left:0;right:0;bottom:0;padding:12px;text-align:center;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#fff;background:linear-gradient(0deg,rgba(0,0,0,.45),transparent);transform:translateY(100%);transition:transform .4s;z-index:2}
+@media(hover:hover){.p:hover .im::after{transform:none}}
+#lb{position:fixed;inset:0;z-index:65;background:#000;color:#fff;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+#lb.show{opacity:1;visibility:visible}
+.lbs{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;overscroll-behavior:contain}
+.lbs::-webkit-scrollbar{display:none}
+.lsl{height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;position:relative;overflow:hidden;background:#2a2622}
+.lsl .ph{position:absolute;inset:0;background:center/cover;transform:scale(1.14);transition:transform 6s cubic-bezier(.2,.7,.2,1)}
+.lsl.on .ph{transform:scale(1)}
+.lsl::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.7),transparent 55%)}
+.lsl .tx{position:absolute;z-index:2;left:clamp(22px,5vw,64px);right:22px;bottom:calc(44px + env(safe-area-inset-bottom,0px))}
+.lsl .tx>*{opacity:0;transform:translateY(26px)}
+.lsl.on .tx>*{opacity:1;transform:none;transition:opacity .8s,transform .8s}
+.lsl.on .tx>:nth-child(2){transition-delay:.12s}.lsl.on .tx>:nth-child(3){transition-delay:.24s}
+.lsl .no{font:italic 400 15px 'Bodoni Moda',serif;letter-spacing:.2em}
+.lsl h3{font:400 clamp(36px,8vw,96px)/1 'Bodoni Moda',serif;text-transform:capitalize;margin:8px 0 6px;max-width:14ch}
+.lsl .ct{font-size:12px;letter-spacing:.2em;text-transform:uppercase;opacity:.85}
+.lsl .acts{display:flex;gap:12px;align-items:center;margin-top:22px}
+.lsl .hrt{position:static;color:#fff;text-shadow:none;border:1px solid rgba(255,255,255,.7);border-radius:50%;width:48px;height:48px;font-size:22px}
+.lsl .hrt.on{color:#ff6b61;border-color:#ff6b61}
+.lsl .shop:hover{background:#fff;color:var(--ink)}
+.lbh{position:absolute;z-index:6;top:calc(18px + env(safe-area-inset-top,0px));left:22px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;text-shadow:0 0 10px rgba(0,0,0,.5)}
+.lbx{position:absolute;z-index:6;top:calc(12px + env(safe-area-inset-top,0px));right:16px;color:#fff;border:1px solid rgba(255,255,255,.6);padding:9px 18px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;background:rgba(0,0,0,.25);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.lbd{position:absolute;z-index:6;right:14px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:7px}
+.lbd i{width:3px;height:14px;background:rgba(255,255,255,.35);transition:all .3s}.lbd i.on{background:#fff;height:26px}
+
+.hero{background:#0c0b0a}
+#silk{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.hero .hint{position:absolute;z-index:2;right:22px;top:20px;font-size:11px;letter-spacing:.26em;text-transform:uppercase;animation:breathe 2.8s ease-in-out infinite;pointer-events:none}
+@keyframes breathe{50%{opacity:.3}}
+.stage{--cw:200px;--ch:266px;height:min(64svh,540px);perspective:1500px;overflow:hidden;touch-action:pan-y;cursor:grab;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 70%,#ece7de,#fff 72%);user-select:none;-webkit-user-select:none}
+.ring{position:relative;width:var(--cw);height:var(--ch);transform-style:preserve-3d;will-change:transform}
+.ci{position:absolute;inset:0;background:var(--stone) center/cover;border:3px solid #fff;box-shadow:0 30px 50px -28px rgba(0,0,0,.55);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.cap{display:flex;flex-direction:column;align-items:center;gap:14px;padding:22px 20px 0;text-align:center}
+.cap #rc{font:400 clamp(20px,3vw,28px) 'Bodoni Moda',serif;text-transform:capitalize}
+.cap .shop{border-color:var(--ink)}.cap .shop:hover{background:var(--ink);color:#fff}
+.p .im{transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .3s ease-out}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}.p{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="ann"><span id="am">New arrivals added every week</span></div>
+<header>
+<div class="top"><span></span><a class="logo" href="#top">Ethnic Boutique</a>
+<div class="tools"><button id="sb">Search</button></div></div>
+<nav class="cats" id="cats" aria-label="Categories"></nav>
+<div class="sp" id="sp"><input id="q" type="search" placeholder="Search sarees, kurthas, dupattas" aria-label="Search"></div>
+</header>
+
+<main id="top">
+<section class="hero"><canvas id="silk" aria-hidden="true"></canvas><span class="hint">Touch the silk</span>
+<div class="in"><small>New season</small><h1>Sarees &amp; <i>ethnic</i> wear</h1><a class="shop" href="#shop">Shop now</a></div></section>
+
+<section class="bn" id="bn" aria-label="Featured collections"></section>
+<section class="sec"><h2 class="h2">Shop by category</h2><div class="rail" id="rail"></div></section>
+<div class="mq" aria-hidden="true"><div><span>Wedding season</span><span>✦</span><span>Festive edit</span><span>✦</span><span>Everyday ease</span><span>✦</span><span>New in</span><span>✦</span><span>Wedding season</span><span>✦</span><span>Festive edit</span><span>✦</span><span>Everyday ease</span><span>✦</span><span>New in</span><span>✦</span></div></div>
+<section class="sec"><h2 class="h2">Just in</h2><div class="rail" id="just"></div></section>
+<section class="sec" id="room"><h2 class="h2">The showroom</h2><div class="stage" id="stage" aria-label="3D showroom. Drag to spin."><div class="ring" id="ring"></div></div><div class="cap"><div id="rc">Loading pieces</div><button class="shop" id="rv">View piece</button><p class="qs" style="margin:0">Drag to spin, tap a piece to open it</p></div></section>
+<section class="sec"><h2 class="h2">Find your style</h2><p class="qs">What are you dressing for?</p><div class="occ" id="occ"></div><div class="res" id="res"></div></section>
+
+<section class="sec" id="shop"><h2 class="h2">The collection</h2>
+<div class="bar"><span id="count"></span><div class="views" id="views"><button data-v="mosaic" class="on">Mosaic</button><button data-v="grid">Grid</button><button data-v="look">Lookbook</button></div><label>Sort&nbsp;<select id="sort"><option value="new">Newest</option><option value="az">Name A–Z</option><option value="za">Name Z–A</option></select></label></div>
+<div class="grid mosaic" id="grid"></div></section>
+
+</main>
+
+<footer id="contact">
+<div><a class="fl" href="#top">Ethnic Boutique</a><p>Sarees, kurthi sets, kurthas, dress materials, dupattas and bottom wear.</p></div>
+<div><h4>Shop</h4><span id="fcats"></span></div>
+<div><h4>Visit us</h4><p>Message us for availability, sizes and prices.</p></div>
+<div class="copy">© <span id="yr"></span> Ethnic Boutique</div>
+</footer>
+
+<nav class="tabbar" aria-label="Quick navigation">
+<button data-t="home" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9H3z"/></svg>Home</button>
+<button data-t="cats"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Shop</button>
+<button data-t="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M16 16l5 5"/></svg>Search</button>
+<button data-t="enq"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>Enquire</button>
+</nav>
+<div class="sheet" id="sheet" aria-hidden="true"><div class="pane" role="dialog" aria-label="Categories"><div class="grab"></div><h3>Shop by category</h3><div id="sl"></div></div></div>
+<div id="pd" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="pn">
+<div class="pdh"><span id="pc"></span><button id="px">Close</button></div>
+<div class="pdb"><div class="big" id="pimg"></div>
+<div class="pi"><small>Ethnic Boutique</small><h2 id="pn"></h2><div class="pr" id="pp"></div><p id="pdsc"></p><a class="dark" id="penq" href="#contact">Enquire about this piece</a><button class="ghost" id="psh">Share this piece</button><div id="more"></div></div></div>
+</div>
+
+<div id="lb" aria-hidden="true" role="dialog" aria-label="Lookbook"><div class="lbh">Lookbook</div><button class="lbx" id="lbx">Close</button><div class="lbd" id="lbd"></div><div class="lbs" id="lbs"></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* ===== CONFIG ===== */
+const API_KEY="AIzaSyDu5OfXBM8dvr-mWU4VDnCGP6bnsb2tul8";
+const SHEET_ID="1FBq9zghcHIifZISGnuQYEmK7rL_b0nBkSPh0hOizeMk";
+const WHATSAPP_NUMBER=""; // e.g. "919876543210" to open WhatsApp from the Enquire button
+const FOLDERS={saree:"1EouYmw2sI-DwjfVmG7n5Dm3EX0NB_Tv6",kurthiset:"1IcxjJ7fgqZA0p05CSSmG_BFjbZBY3IQC",kurtha:"1SwZTj5hwX09XKLRPzUS3cGvif8Yxxm9Z","dress-materials":"1mnNFxkqABVSy0wH5VMYaZPG2hUrmLvFR",dupatta:"1N5hADNGDBfwhc-fEqGauEZbznTINA0R0","bottom-wear":"1NVTPM1rjh3SNlaQWFvIIePUe3N92BwK3"};
+const CATS={saree:"Saree",kurthiset:"Kurthi Set",kurtha:"Kurtha","dress-materials":"Dress Materials",dupatta:"Dupatta","bottom-wear":"Bottom Wear"};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let ITEMS=[],cat='all',term='',sortBy='new',cur=null;
+const TONES=['#e8dfd2','#d8cfc2','#cdbfae','#e3d6d0','#d3d6cb','#c9c1b8'];
+const DEMO=[];Object.keys(CATS).forEach((c,k)=>['Edition 01','Edition 02','Edition 03'].forEach((n,j)=>DEMO.push({name:CATS[c]+' '+n,cat:c,label:CATS[c],bg:TONES[(k+j)%6]})));
+
+/* ===== Drive + Sheets ===== */
+async function loadDrive(){
+  const out=[];
+  await Promise.all(Object.entries(FOLDERS).map(async([c,f])=>{
+    const p=new URLSearchParams({q:`'${f}' in parents and mimeType contains 'image/' and trashed=false`,fields:'files(id,name)',pageSize:'100',orderBy:'modifiedTime desc',key:API_KEY});
+    const d=await (await fetch('https://www.googleapis.com/drive/v3/files?'+p)).json();
+    if(d.error)throw new Error(d.error.message);
+    (d.files||[]).forEach((x,idx)=>out.push({id:x.id,file:x.name,rank:idx,name:x.name.replace(/\.[^/.]+$/,'').replace(/[-_]/g,' '),cat:c,label:CATS[c],img:`https://drive.google.com/thumbnail?id=${x.id}&sz=w800`,imgL:`https://drive.google.com/thumbnail?id=${x.id}&sz=w1600`}));
+  }));
+  return out;
+}
+async function loadSheet(){
+  try{
+    const d=await (await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}/values/A1:Z1000?key=${API_KEY}`)).json();
+    const v=d.values;if(!v||v.length<2)return{};
+    const h=v[0].map(x=>String(x).trim().toLowerCase());
+    const col=(...n)=>{for(const k of n){const i=h.indexOf(k);if(i>-1)return i}return -1};
+    const key=Math.max(col('file','filename','file name','image','image id','id','code'),0);
+    const nm=col('title','product','product name','name'),pr=col('price','mrp','rate'),ds=col('description','desc','details'),m={};
+    v.slice(1).forEach(r=>{const k=String(r[key]||'').trim().toLowerCase().replace(/\.[^/.]+$/,'');if(k)m[k]={name:nm>-1&&nm!==key?r[nm]:'',price:pr>-1?r[pr]:'',desc:ds>-1?r[ds]:''}});
+    return m;
+  }catch(e){console.warn('Sheet not loaded',e);return{}}
+}
+
+/* ===== UI ===== */
+const tabs=['all',...Object.keys(CATS)];
+$('#cats').innerHTML=tabs.map(k=>`<button data-c="${k}" class="${k==='all'?'on':''}">${k==='all'?'All':CATS[k]}</button>`).join('');
+$('#fcats').innerHTML=Object.keys(CATS).map(k=>`<a data-c="${k}">${CATS[k]}</a>`).join('');
+function setCat(c,go){cat=c;closeSheet();document.querySelectorAll('#cats button').forEach(b=>b.classList.toggle('on',b.dataset.c===c));render();const on=document.querySelector('#cats .on');if(on)on.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});if(go)$('#shop').scrollIntoView()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b)setCat(b.dataset.c,true)});
+$('#sb').onclick=()=>{const i=$('#q');i.classList.toggle('open');if(i.classList.contains('open'))i.focus()};
+$('#q').oninput=e=>{term=e.target.value.trim().toLowerCase();render()};
+$('#sort').onchange=e=>{sortBy=e.target.value;render()};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -40px'});
+function imgHTML(i,big){return i.img?`<img src="${big?i.imgL:i.img}" alt="${esc(i.name)}" loading="lazy" referrerpolicy="no-referrer">`:`<i style="background:${i.bg}"></i>`}
+function render(){buildSheet();
+  let l=ITEMS.filter(i=>(cat==='all'||(cat==='saved'?saved.has(K(i)):i.cat===cat))&&(i.name+i.label).toLowerCase().includes(term));
+  if(sortBy==='az')l.sort((a,b)=>a.name.localeCompare(b.name));
+  if(sortBy==='za')l.sort((a,b)=>b.name.localeCompare(a.name));
+  VIS=l;$('#count').textContent=l.length+' piece'+(l.length===1?'':'s');
+  $('#grid').innerHTML=l.length?l.map(i=>`<div class="p" role="button" tabindex="0" data-i="${ITEMS.indexOf(i)}"><div class="im">${(i.rank===0)?'<span class="tag">New</span>':''}${imgHTML(i)}<button class="hrt${saved.has(K(i))?' on':''}" data-h="${esc(K(i))}" aria-label="Save to favourites">${saved.has(K(i))?'♥':'♡'}</button></div><div class="meta"><span>${esc(i.name)}</span><span>${i.price?esc(i.price):esc(i.label)}</span></div></div>`).join(''):'<div class="none">'+(cat==='saved'?'Tap the heart on any piece to save it here.':'No pieces found. Try another word or category.')+'</div>';
+  document.querySelectorAll('.p').forEach(p=>io.observe(p));
+}
+function rail(){
+  $('#rail').innerHTML=Object.keys(CATS).map(c=>{const f=ITEMS.find(i=>i.cat===c);return `<div class="tile" data-c="${c}"><div class="im"><div style="${f&&f.img?`background-image:url('${f.img}')`:`background:${f?f.bg:'#e8dfd2'}`}"></div></div><span>${CATS[c]}</span></div>`}).join('');
+  const h=ITEMS.find(i=>i.cat==='saree'&&i.imgL)||ITEMS.find(i=>i.imgL);
+}
+function openPd(it){cur=it;
+  const big=$('#pimg');big.style.backgroundImage=cur.imgL?`url('${cur.imgL}')`:'';big.style.background=cur.imgL?'':cur.bg;big.classList.toggle('cv',!cur.imgL);
+  $('#pn').textContent=cur.name;$('#pc').textContent=cur.label;$('#pp').textContent=cur.price||'';
+  $('#pdsc').textContent=cur.desc||'Message the boutique to ask about availability, sizing and price.';
+  $('#pd').classList.add('show');$('#pd').setAttribute('aria-hidden','false');document.body.style.overflow='hidden';$('#px').focus();related()}
+function closePd(){$('#pd').classList.remove('show');$('#pd').setAttribute('aria-hidden','true');document.body.style.overflow=$('#lb').classList.contains('show')?'hidden':''}
+$('#px').onclick=closePd;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closePd();closeSheet();closeLook()}});
+$('#penq').onclick=e=>{closePd();if(WHATSAPP_NUMBER&&cur){e.preventDefault();window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Hi, I am interested in "'+cur.name+'" ('+cur.label+').')}`,'_blank','noopener')}};
+
+/* ===== Mobile behaviour ===== */
+function buildSheet(){
+  const n=c=>c==='all'?ITEMS.length:ITEMS.filter(i=>i.cat===c).length;
+  $('#sl').innerHTML=tabs.map(k=>`<button data-c="${k}" class="${k===cat?'on':''}">${k==='all'?'All pieces':CATS[k]}<span>${n(k)}</span></button>`).join('');
+}
+function openSheet(){$('#sheet').classList.add('show');$('#sheet').setAttribute('aria-hidden','false')}
+function closeSheet(){$('#sheet').classList.remove('show');$('#sheet').setAttribute('aria-hidden','true')}
+$('#sheet').onclick=e=>{if(e.target.id==='sheet')closeSheet()};
+function toggleSearch(){const sp=$('#sp');sp.classList.toggle('open');if(sp.classList.contains('open')){$('#q').focus();document.querySelector('header').classList.remove('hide')}else{$('#q').blur()}}
+$('#sb').onclick=toggleSearch;
+let VIS=[];
+$('#views').onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;if(v==='look'){openLook();return}
+  document.querySelectorAll('#views button').forEach(x=>x.classList.toggle('on',x===b));$('#grid').classList.toggle('mosaic',v==='mosaic')};
+let lio=null;
+function openLook(){
+  if(!VIS.length){toast('No pieces to show yet');return}
+  const L=VIS.slice(0,60);
+  $('#lbs').innerHTML=L.map((it,k)=>`<section class="lsl" data-k="${k}"><div class="ph" style="${it.imgL?`background-image:url('${it.imgL}')`:`background:${it.bg}`}"></div><div class="tx"><div class="no">${String(k+1).padStart(2,'0')} / ${String(L.length).padStart(2,'0')}</div><h3>${esc(it.name)}</h3><div class="ct">${esc(it.label)}${it.price?' · '+esc(it.price):''}</div><div class="acts"><a class="shop" data-o="${ITEMS.indexOf(it)}" href="#">View details</a><button class="hrt${saved.has(K(it))?' on':''}" data-h="${esc(K(it))}" aria-label="Save to favourites">${saved.has(K(it))?'♥':'♡'}</button></div></div></section>`).join('');
+  $('#lbd').innerHTML=L.length<=14?L.map(()=>'<i></i>').join(''):'';
+  $('#lb').classList.add('show');$('#lb').setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+  const sc=$('#lbs');sc.scrollTop=0;
+  if(lio)lio.disconnect();
+  lio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');document.querySelectorAll('#lbd i').forEach((d,j)=>d.classList.toggle('on',j==e.target.dataset.k))}else e.target.classList.remove('on')}),{root:sc,threshold:.6});
+  sc.querySelectorAll('.lsl').forEach(x=>lio.observe(x));
+}
+function closeLook(){$('#lb').classList.remove('show');$('#lb').setAttribute('aria-hidden','true');if(!$('#pd').classList.contains('show'))document.body.style.overflow=''}
+$('#lbx').onclick=closeLook;
+$('#lbs').addEventListener('click',e=>{
+  const h=e.target.closest('.hrt');if(h){toggleSave(h.dataset.h,h);return}
+  const o=e.target.closest('[data-o]');if(o){e.preventDefault();e.stopPropagation();openPd(ITEMS[o.dataset.o])}
+});
+function tabOn(t){document.querySelectorAll('.tabbar button').forEach(b=>b.classList.toggle('on',b.dataset.t===t))}
+document.querySelectorAll('.tabbar button').forEach(b=>b.onclick=()=>{
+  const t=b.dataset.t;
+  if(t==='home'){scrollTo({top:0,behavior:'smooth'});tabOn('home')}
+  if(t==='cats')openSheet();
+  if(t==='search')toggleSearch();
+  if(t==='enq'){WHATSAPP_NUMBER?window.open('https://wa.me/'+WHATSAPP_NUMBER,'_blank','noopener'):$('#contact').scrollIntoView({behavior:'smooth'})}
+});
+let ly=0;addEventListener('scroll',()=>{const y=scrollY;document.querySelector('header').classList.toggle('hide',y>ly&&y>220&&!$('#sp').classList.contains('open'));if(y<80)tabOn('home');else if(y>=$('#shop').offsetTop-200)tabOn('cats');ly=y},{passive:true});
+/* swipe down to close product sheet */
+(()=>{const pd=$('#pd');let y0=0,dy=0,on=false;
+pd.addEventListener('touchstart',e=>{if(innerWidth>799||$('.pdb').scrollTop>0)return;y0=e.touches[0].clientY;dy=0;on=true},{passive:true});
+pd.addEventListener('touchmove',e=>{if(!on)return;dy=e.touches[0].clientY-y0;if(dy>0){pd.style.transition='none';pd.style.transform=`translateY(${dy}px)`;pd.style.opacity=1-dy/700}},{passive:true});
+pd.addEventListener('touchend',()=>{if(!on)return;on=false;pd.style.transition='';pd.style.transform='';pd.style.opacity='';if(dy>120)closePd()});})();
+
+/* ===== Engagement features ===== */
+const K=i=>i.id||i.name;
+let saved=new Set();try{saved=new Set(JSON.parse(localStorage.getItem('eb_saved')||'[]'))}catch(e){}
+$('#cats').insertAdjacentHTML('beforeend','<button data-c="saved" id="svb"></button>');
+function updSaved(){$('#svb').textContent='♡ Saved ('+saved.size+')'}updSaved();
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),1800)}
+function toggleSave(k,btn){
+  if(saved.has(k)){saved.delete(k);toast('Removed from saved')}else{saved.add(k);toast('Saved to favourites')}
+  try{localStorage.setItem('eb_saved',JSON.stringify([...saved]))}catch(e){}
+  btn.classList.toggle('on',saved.has(k));btn.textContent=saved.has(k)?'♥':'♡';updSaved();
+  if(cat==='saved')render();
+}
+$('#grid').addEventListener('click',e=>{const h=e.target.closest('.hrt');if(h){toggleSave(h.dataset.h,h);return}const b=e.target.closest('.p');if(b&&b.dataset.i)openPd(ITEMS[b.dataset.i])});
+$('#grid').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('p'))e.target.click()});
+document.addEventListener('click',e=>{const o=e.target.closest('[data-o]');if(o)openPd(ITEMS[o.dataset.o])});
+const tileHTML=(it,attr)=>`<div class="tile" ${attr}><div class="im"><div style="${it.img?`background-image:url('${it.img}')`:`background:${it.bg}`}"></div></div><span>${esc(it.name)}</span></div>`;
+function related(){
+  const l=ITEMS.filter(i=>i.cat===cur.cat&&i!==cur).slice(0,8);
+  $('#more').innerHTML=l.length?'<h4 class="mh">You may also like</h4><div class="more">'+l.map(it=>tileHTML(it,`data-o="${ITEMS.indexOf(it)}"`)).join('')+'</div>':'';
+  document.querySelector('.pdb').scrollTop=0;document.querySelector('.pi').scrollTop=0;
+}
+$('#psh').onclick=async()=>{
+  const d={title:cur.name,text:cur.name+' at Ethnic Boutique',url:location.href};
+  try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(d.url);toast('Link copied')}}catch(e){}
+};
+const MSG=['New arrivals added every week','Wedding season styles are in','Tap the heart to save your favourites','Message us to ask about any piece'];
+let mi=0;setInterval(()=>{const a=$('#am');a.classList.add('out');setTimeout(()=>{mi=(mi+1)%MSG.length;a.textContent=MSG[mi];a.classList.remove('out')},400)},4200);
+const BN=[{c:'saree',t:'The saree edit',s:'Draped for every occasion'},{c:'kurthiset',t:'Kurthi sets, every day',s:'Easy and elegant'},{c:'dupatta',t:'Finish the look',s:'Dupattas in colour and texture'},{c:'dress-materials',t:'Fabric of your choice',s:'Dress materials to stitch your way'}];
+const OCC={wedding:['A wedding',['saree','dupatta']],festival:['A festival',['kurthiset','dupatta']],everyday:['Everyday',['kurtha','kurthiset']],work:['Work',['kurtha','bottom-wear']],stitch:['Stitching my own',['dress-materials','bottom-wear']]};
+let bt;
+function extras(){
+  const first=c=>ITEMS.find(i=>i.cat===c);
+  $('#bn').innerHTML=BN.map((b,k)=>{const f=first(b.c);const bg=f&&f.imgL?`background-image:url('${f.imgL}')`:`background:${f?f.bg:TONES[k]}`;return `<div class="sl"><div class="ph" style="${bg}"></div><div class="tx"><p>${b.s}</p><h3>${b.t}</h3><a class="shop" data-c="${b.c}" href="#shop">Shop ${CATS[b.c]}</a></div></div>`}).join('')+'<div class="dots">'+BN.map(()=>'<i><b></b></i>').join('')+'</div>';
+  const sl=[...document.querySelectorAll('#bn .sl')],dt=[...document.querySelectorAll('#bn .dots i')];let n=0;
+  const go=k=>{n=(k+sl.length)%sl.length;sl.forEach((x,j)=>x.classList.toggle('on',j===n));dt.forEach((d,j)=>{d.className='';void d.offsetWidth;d.className=j<n?'done':j===n?'on':''});clearTimeout(bt);bt=setTimeout(()=>go(n+1),5000)};
+  go(0);dt.forEach((d,j)=>d.onclick=()=>go(j));
+  let x0=0;$('#bn').addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+  $('#bn').addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>45)go(n+(dx<0?1:-1))},{passive:true});
+  let j=ITEMS.filter(i=>(i.rank||0)<2);if(j.length<4)j=ITEMS;j=j.slice(0,10);
+  $('#just').innerHTML=j.map(it=>tileHTML(it,`data-o="${ITEMS.indexOf(it)}"`)).join('');
+  $('#occ').innerHTML=Object.entries(OCC).map(([k,v])=>`<button data-q="${k}">${v[0]}</button>`).join('');
+  $('#occ').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+    document.querySelectorAll('#occ button').forEach(x=>x.classList.toggle('on',x===b));
+    $('#res').innerHTML=OCC[b.dataset.q][1].map(c=>{const f=first(c)||{bg:'#e8dfd2'};return `<div class="tile" data-c="${c}"><div class="im"><div style="${f.img?`background-image:url('${f.img}')`:`background:${f.bg}`}"></div></div><span>${CATS[c]}</span></div>`}).join('')};
+}
+
+/* ===== 3D: silk hero ===== */
+(function(){
+  const cv=document.getElementById('silk');if(!cv||!window.THREE)return;
+  let r;try{r=new THREE.WebGLRenderer({canvas:cv,antialias:true})}catch(e){return}
+  r.setPixelRatio(Math.min(devicePixelRatio,2));r.setClearColor(0x0c0b0a,1);
+  const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(38,1,.1,100);cam.position.set(0,0,10);
+  const W=15,H=10,mob=innerWidth<700,SX=mob?52:96,SY=mob?36:64;
+  const g=new THREE.PlaneGeometry(W,H,SX,SY),pos=g.attributes.position,n=pos.count,base=Float32Array.from(pos.array);
+  const col=new Float32Array(n*3);g.setAttribute('color',new THREE.BufferAttribute(col,3));
+  const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.32,metalness:.2,side:THREE.DoubleSide}));
+  m.rotation.set(-.5,.28,.12);sc.add(m);
+  sc.add(new THREE.HemisphereLight(0xffffff,0x1a1210,.55));
+  const L1=new THREE.DirectionalLight(0xffffff,1.15);L1.position.set(3,5,7);sc.add(L1);
+  const L2=new THREE.PointLight(0xffc46b,1.6,40);L2.position.set(-6,-2,4);sc.add(L2);
+  const P=[[.04,.24,.29],[.42,.07,.30],[.76,.12,.33],[.93,.66,.22]].map(a=>new THREE.Color(a[0],a[1],a[2])),tmp=new THREE.Color();
+  const pal=v=>{v=Math.min(.999,Math.max(0,v))*(P.length-1);const i=Math.floor(v);tmp.copy(P[i]).lerp(P[i+1],v-i)};
+  const hero=cv.parentElement;let px=0,py=0,amp=0,lx=0,ly=0,t=2,vis=true;
+  hero.addEventListener('pointermove',e=>{const b=hero.getBoundingClientRect(),nx=(e.clientX-b.left)/b.width*2-1,ny=-((e.clientY-b.top)/b.height*2-1);px=nx*W*.42;py=ny*H*.42;amp=Math.min(1.7,amp+Math.hypot(nx-lx,ny-ly)*6);lx=nx;ly=ny;const h=hero.querySelector('.hint');if(h)h.style.display='none'});
+  function size(){const w=hero.clientWidth,h=hero.clientHeight;if(!w||!h)return;r.setSize(w,h,false);cam.aspect=w/h;cam.position.z=w/h<1?15:10;cam.updateProjectionMatrix()}
+  new ResizeObserver(size).observe(hero);size();
+  function frame(){
+    for(let i=0;i<n;i++){
+      const x=base[i*3],y=base[i*3+1];
+      let z=Math.sin(x*.55+t*.8)*.6+Math.sin(y*.8+t*1.2)*.32+Math.sin((x+y)*.35-t*.6)*.4;
+      const dx=x-px,dy=y-py,d=Math.sqrt(dx*dx+dy*dy);z+=amp*Math.exp(-d*.45)*Math.sin(d*2.4-t*6)*.9;
+      pos.array[i*3+2]=z;pal((x/W+.5)*.8+(y/H+.5)*.2+z*.12);col[i*3]=tmp.r;col[i*3+1]=tmp.g;col[i*3+2]=tmp.b;
+    }
+    pos.needsUpdate=true;g.attributes.color.needsUpdate=true;g.computeVertexNormals();
+    amp*=.94;L2.position.x=-6+Math.sin(t*.5)*3;r.render(sc,cam);
+  }
+  new IntersectionObserver(([e])=>{vis=e.isIntersecting}).observe(hero);
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){frame();return}
+  (function loop(){requestAnimationFrame(loop);if(!vis||document.hidden)return;t+=.016;frame()})();
+})();
+
+/* ===== 3D: showroom ring ===== */
+let roomRaf=0,roomIO=null,roomBound=false;
+function buildRoom(){
+  const ring=$('#ring'),stage=$('#stage');
+  let list=ITEMS.filter(i=>i.img).slice(0,12);if(list.length<3)list=ITEMS.slice(0,12);
+  if(!list.length)return;
+  while(list.length<8)list=list.concat(list);list=list.slice(0,12);
+  const N=list.length,cw=Math.min(innerWidth*.44,200),ch=cw*4/3,step=360/N,R=cw/2/Math.tan(Math.PI/N)+24;
+  stage.style.setProperty('--cw',cw+'px');stage.style.setProperty('--ch',ch+'px');
+  ring.innerHTML=list.map((it,i)=>`<div class="ci" style="${it.img?`background-image:url('${it.img}')`:`background:${it.bg}`};transform:rotateY(${i*step}deg) translateZ(${R}px)"></div>`).join('');
+  let ang=0,vel=0,drag=false,last=0,moved=0,vis=true,shown=-1;
+  const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,cap=$('#rc');
+  const paint=()=>{ring.style.transform=`translateZ(${-R}px) rotateX(-7deg) rotateY(${ang}deg)`;const k=((Math.round(-ang/step)%N)+N)%N;if(k!==shown){shown=k;cap.textContent=list[k].name+' · '+list[k].label}};
+  stage.onpointerdown=e=>{drag=true;last=e.clientX;moved=0;vel=0;stage.setPointerCapture(e.pointerId);stage.style.cursor='grabbing'};
+  stage.onpointermove=e=>{if(!drag)return;const dx=e.clientX-last;last=e.clientX;moved+=Math.abs(dx);ang+=dx*.35;vel=dx*.35};
+  stage.onpointerup=stage.onpointercancel=e=>{if(!drag)return;drag=false;stage.style.cursor='';
+    if(moved<6){const c=document.elementFromPoint(e.clientX,e.clientY),ci=c&&c.closest&&c.closest('.ci');if(ci)openPd(list[[...ring.children].indexOf(ci)])}};
+  $('#rv').onclick=()=>openPd(list[Math.max(shown,0)]);
+  if(roomIO)roomIO.disconnect();roomIO=new IntersectionObserver(([e])=>{vis=e.isIntersecting});roomIO.observe(stage);
+  cancelAnimationFrame(roomRaf);paint();
+  const tick=()=>{roomRaf=requestAnimationFrame(tick);if(!vis)return;if(!drag){if(Math.abs(vel)>.05){ang+=vel;vel*=.94}else if(!RM)ang-=.12}paint()};
+  tick();
+  if(!roomBound){roomBound=true;let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(buildRoom,250)})}
+}
+
+/* ===== 3D tilt on cards ===== */
+$('#grid').addEventListener('pointermove',e=>{
+  if(e.pointerType!=='mouse')return;const im=e.target.closest&&e.target.closest('.p .im');if(!im)return;
+  const b=im.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;
+  im.style.setProperty('--rx',(-y*10)+'deg');im.style.setProperty('--ry',(x*12)+'deg');
+});
+$('#grid').addEventListener('pointerout',e=>{const im=e.target.closest&&e.target.closest('.p .im');if(im&&!im.contains(e.relatedTarget)){im.style.setProperty('--rx','0deg');im.style.setProperty('--ry','0deg')}});
+$('#yr').textContent=new Date().getFullYear();
+
+(async()=>{
+  $('#grid').innerHTML=Array(8).fill('<div class="p sk in"><div class="im"></div><div class="meta">&nbsp;</div></div>').join('');
+  let err=null;
+  try{
+    const [items,sheet]=await Promise.all([loadDrive(),loadSheet()]);
+    items.forEach(i=>{const m=sheet[i.file.toLowerCase().replace(/\.[^/.]+$/,'')]||sheet[i.id.toLowerCase()];if(m){if(m.name)i.name=m.name;i.price=m.price;i.desc=m.desc}});
+    ITEMS=items;
+  }catch(e){console.error('Drive load failed',e);err=e;ITEMS=DEMO}
+  rail();render();extras();buildRoom();
+  if(err)$('#grid').insertAdjacentHTML('afterbegin','<div class="none">Could not reach Google Drive ('+esc(err.message)+'). Showing sample pieces.</div>');
+})();
+</script>
+</body>
+</html>
