@@ -25,30 +25,33 @@
     will-change: clip-path;
   }
 
-  .hero-copy { max-width: 900px; }
+  .hero-copy { max-width: 920px; }
 
   .hl-dark {
-    font-size: clamp(2.4rem, 6.8vw, 5.4rem); font-weight: 900;
+    font-size: clamp(2.3rem, 6.4vw, 5.2rem); font-weight: 900;
     line-height: 0.96; letter-spacing: -0.04em; color: #171211;
     text-transform: uppercase;
+    transition: opacity 0.22s ease, transform 0.22s ease;
   }
 
   .hl-light {
-    font-size: clamp(2.6rem, 7.2vw, 5.8rem); font-weight: 900;
+    font-size: clamp(2.5rem, 6.8vw, 5.6rem); font-weight: 900;
     line-height: 0.98; letter-spacing: -0.045em; color: #fff6f2;
     text-transform: uppercase;
   }
+
+  .hl-swap { opacity: 0.15; transform: translateY(6px); }
 
   .lang-sub {
     margin-top: 18px;
     font-size: clamp(1rem, 2.2vw, 1.45rem);
     font-weight: 700;
     line-height: 1.4;
-    transition: opacity 0.35s ease, transform 0.35s ease;
+    transition: opacity 0.3s ease, transform 0.3s ease;
   }
   .lang-sub.fade { opacity: 0; transform: translateY(6px); }
-  .hl-dark + .lang-sub { color: rgba(23, 18, 17, 0.88); }
-  .hl-light + .lang-sub { color: #fff6f2; }
+  .hl-dark ~ .lang-sub { color: rgba(23, 18, 17, 0.88); }
+  .hl-light ~ .lang-sub { color: #fff6f2; }
 
   .lang-badge {
     display: inline-block;
@@ -69,10 +72,12 @@
 
   .badge {
     position: absolute; top: 0; left: 0; z-index: 9;
-    width: 76px; height: 76px; border-radius: 18px;
+    min-width: 112px; height: 64px; padding: 0 18px; border-radius: 18px;
     background: linear-gradient(145deg, #271e1c, #110d0c);
-    color: #e9744d; display: grid; place-items: center;
-    font-size: 1.35rem; font-weight: 800; letter-spacing: -0.03em;
+    color: #e9744d;
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    font-size: 0.88rem; font-weight: 900; letter-spacing: 0.06em; line-height: 1;
+    white-space: nowrap;
     box-shadow: 0 22px 38px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.16);
     cursor: grab; touch-action: none; will-change: transform;
   }
@@ -93,7 +98,7 @@
   <section class="hero-stage" id="heroStage">
     <div class="layer" id="layerDark">
       <div class="hero-copy">
-        <div class="hl-dark">NEED<br>FAST-MOVING<br>STOCK?</div>
+        <div class="hl-dark" id="sloganDark">SELL OUT<br>EVERY<br>WEEKEND?</div>
         <div class="lang-sub" id="subDark">கடை உரிமையாளர்களின் நம்பகமான மொத்த விற்பனை கூட்டாளி</div>
         <div class="lang-badge" id="langTagDark">TAMIL</div>
       </div>
@@ -116,6 +121,14 @@
   </section>
 
 <script>
+  const SHOP_SLOGANS = [
+    "SELL OUT<br>EVERY<br>WEEKEND?",
+    "PACK YOUR<br>RACKS WITH<br>BESTSELLERS?",
+    "TURN WALK-INS<br>INTO REPEAT<br>BUYERS?",
+    "BETTER<br>MARGINS ON<br>EVERY LOT?",
+    "FRESH DROPS<br>BEFORE YOUR<br>RIVALS?"
+  ];
+
   const TAGLINES = [
     ["கடை உரிமையாளர்களின் நம்பகமான மொத்த விற்பனை கூட்டாளி", "Tamil"],
     ["షాపు యజమానులకు నమ్మకమైన హోల్‌సేల్ భాగస్వామి", "Telugu"],
@@ -126,13 +139,28 @@
     ["Your trusted wholesale partner for shop owners", "English"]
   ];
 
+  const sloganDark = document.getElementById("sloganDark");
   const subDark = document.getElementById("subDark");
   const subLight = document.getElementById("subLight");
   const langTagDark = document.getElementById("langTagDark");
   const langTagLight = document.getElementById("langTagLight");
-  let langIdx = 0;
 
-  setInterval(() => {
+  let sloganIdx = 0;
+  let langIdx = 0;
+  let prevSign = 0;
+  let lastManualSwapAngle = 0;
+
+  function applySlogan(nextIdx) {
+    sloganIdx = ((nextIdx % SHOP_SLOGANS.length) + SHOP_SLOGANS.length) % SHOP_SLOGANS.length;
+    sloganDark.classList.add("hl-swap");
+    setTimeout(() => {
+      sloganDark.innerHTML = SHOP_SLOGANS[sloganIdx];
+      sloganDark.classList.remove("hl-swap");
+    }, 140);
+  }
+
+  function cycleSloganOnSwingEnd() {
+    applySlogan(sloganIdx + 1);
     subDark.classList.add("fade");
     subLight.classList.add("fade");
     setTimeout(() => {
@@ -144,8 +172,8 @@
       langTagLight.textContent = lang;
       subDark.classList.remove("fade");
       subLight.classList.remove("fade");
-    }, 350);
-  }, 2800);
+    }, 180);
+  }
 
   /* Pendulum Animation */
   const stage = document.getElementById("heroStage");
@@ -173,6 +201,13 @@
 
     if (!isDragging) {
       time += dt * 1.45;
+      const cosPhase = Math.cos(time);
+      const sign = cosPhase >= 0 ? 1 : -1;
+      if (prevSign !== 0 && sign !== prevSign) {
+        cycleSloganOnSwingEnd();
+      }
+      prevSign = sign;
+
       const maxAngle = Math.min(0.42, Math.atan((width * 0.44) / (height - pivotY)));
       angle += (Math.sin(time) * maxAngle - angle) * Math.min(1, dt * 8);
     }
@@ -199,16 +234,28 @@
   }
   requestAnimationFrame(animate);
 
-  badge.addEventListener("pointerdown", (e) => { isDragging = true; badge.setPointerCapture(e.pointerId); });
+  badge.addEventListener("pointerdown", (e) => {
+    isDragging = true;
+    lastManualSwapAngle = angle;
+    badge.setPointerCapture(e.pointerId);
+  });
+
   window.addEventListener("pointermove", (e) => {
     if (!isDragging) return;
     angle = Math.max(-0.55, Math.min(0.55, Math.atan2(e.clientX - pivotX, Math.max(80, e.clientY - pivotY))));
+    if (Math.abs(angle - lastManualSwapAngle) >= 0.28) {
+      lastManualSwapAngle = angle;
+      cycleSloganOnSwingEnd();
+    }
   });
+
   window.addEventListener("pointerup", () => {
     if (!isDragging) return;
     isDragging = false;
     const maxAngle = Math.min(0.42, Math.atan((width * 0.44) / (height - pivotY)));
-    time = Math.asin(Math.max(-1, Math.min(1, angle / maxAngle)));
+    const clampedRatio = Math.max(-1, Math.min(1, angle / maxAngle));
+    time = Math.asin(clampedRatio);
+    prevSign = Math.cos(time) >= 0 ? 1 : -1;
   });
 </script>
 </body>
