@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Rudra Fasion</title>
+<title>Rudra Fashion</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500;1,700&family=Cinzel:wght@500;700&family=Mulish:wght@400;600;700&display=swap" rel="stylesheet">
@@ -212,7 +212,7 @@ footer small{display:block;margin-top:42px;font:500 10px var(--cin);letter-spaci
 <body>
 
 <header class="nav" id="nav">
-  <a class="logo" href="#top"><span>❀</span>Rudra Fasion</a>
+  <a class="logo" href="#top"><span>❀</span>Rudra Fashion</a>
   <nav aria-label="Sections"><a href="#look">Lookbook</a><a href="#shop">Shop</a><a href="#contact">Visit</a></nav>
   <button id="nsv">♡ 0</button>
 </header>
@@ -265,11 +265,11 @@ footer small{display:block;margin-top:42px;font:500 10px var(--cin);letter-spaci
 <footer id="contact">
   <div class="tb flip"></div>
   <div class="fi2">
-    <div class="big zt">Rudra Fasion</div>
+    <div class="big zt">Rudra Fashion</div>
     <div class="ty" id="ty">நன்றி</div>
     <p>Message us to ask about availability, sizes and prices. Visit the boutique and see the fabrics in person.</p>
     <a class="btn" id="fwa" href="#top">Chat with us</a>
-    <small>© Rudra Fasion</small>
+    <small>© Rudra Fashion</small>
   </div>
 </footer>
 
@@ -489,7 +489,7 @@ $('#drsend').onclick=()=>{
   const l=ITEMS.filter(i=>saved.has(K(i)));
   if(!l.length){toast('Save a few pieces first');return}
   const list=l.map(i=>'- '+i.name+' ('+i.label+(i.price?', '+i.price:'')+')'+(i.id?'\n  https://drive.google.com/file/d/'+i.id+'/view':'')).join('\n');
-  window.open(waLink('Hi Rudra Fasion! My shortlist:\n'+list+'\nCould you share availability and prices?'),'_blank','noopener');
+  window.open(waLink('Hi Rudra Fashion! My shortlist:\n'+list+'\nCould you share availability and prices?'),'_blank','noopener');
 };
 
 /* ===== minimal product popup ===== */
@@ -507,7 +507,7 @@ $('#penq').onclick=e=>{
   e.preventDefault();
   if(!cur)return;
   const imgLink=cur.id?'\nImage: https://drive.google.com/file/d/'+cur.id+'/view':'';
-  const msg='Hi Rudra Fasion! I am interested in "'+cur.name+'" ('+cur.label+(cur.price?', '+cur.price:'')+').'+imgLink+'\nCould you share availability and prices?';
+  const msg='Hi Rudra Fashion! I am interested in "'+cur.name+'" ('+cur.label+(cur.price?', '+cur.price:'')+').'+imgLink+'\nCould you share availability and prices?';
   window.open(waLink(msg),'_blank','noopener');
   closePd();
 };
@@ -521,7 +521,7 @@ document.addEventListener('click',e=>{
   const o=e.target.closest('[data-o]');if(o){closeDr();openPd(ITEMS[o.dataset.o]);return}
   const c=e.target.closest('#chips [data-c]');if(c){setCat(c.dataset.c,false)}
 });
-$('#fwa').onclick=e=>{e.preventDefault();window.open(waLink('Hi Rudra Fasion!'),'_blank','noopener')};
+$('#fwa').onclick=e=>{e.preventDefault();window.open(waLink('Hi Rudra Fashion!'),'_blank','noopener')};
 
 /* ===== load ===== */
 watch();
