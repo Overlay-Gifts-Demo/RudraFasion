@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ethnic Boutique</title>
+<title>Rudra Fasion</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500;1,700&family=Cinzel:wght@500;700&family=Mulish:wght@400;600;700&display=swap" rel="stylesheet">
@@ -107,22 +107,15 @@ a{color:inherit;text-decoration:none}
 @media(max-width:899px){.hart{width:min(92vw,420px)}}
 
 /* ===== pendulum hero ===== */
-.ph{position:relative;width:100%;height:clamp(460px,68svh,640px);overflow:hidden;font-family:"Inter","Noto Sans Tamil","Noto Sans Telugu","Noto Sans Kannada","Noto Sans Malayalam","Noto Sans Devanagari",sans-serif;background:linear-gradient(180deg,#e86c45 0%,#d95a33 100%);color:#171211;user-select:none;-webkit-user-select:none}
+.ph{position:relative;width:100%;height:clamp(460px,68svh,640px);overflow:hidden;font-family:"Inter","Noto Sans Tamil","Noto Sans Telugu","Noto Sans Kannada","Noto Sans Malayalam","Noto Sans Devanagari",sans-serif;background:linear-gradient(180deg,#e86c45 0%,#d95a33 100%);color:#000000;user-select:none;-webkit-user-select:none}
 .ph .layer{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:70px 24px 40px;pointer-events:none;will-change:clip-path}
-.ph .hero-copy{max-width:920px}
-.ph .hl-dark{font-size:clamp(1.6rem,3.6vw,2.9rem);font-weight:800;line-height:1.25;letter-spacing:-.01em;color:#171211;transition:opacity .22s ease,transform .22s ease}
-.ph .hl-light{font-size:clamp(2.8rem,7.8vw,6.4rem);font-weight:900;line-height:.98;letter-spacing:-.045em;color:#fff6f2;text-transform:uppercase}
-.ph .hl-swap{opacity:.15;transform:translateY(6px)}
-.ph .lang-sub{margin-top:12px;font-size:clamp(1rem,2.2vw,1.45rem);font-weight:700;line-height:1.4;transition:opacity .3s ease,transform .3s ease}
-.ph .lang-sub.fade{opacity:0;transform:translateY(6px)}
-.ph .hl-dark~.lang-sub{color:rgba(23,18,17,.88)}
-.ph .hl-light~.lang-sub{color:#fff6f2}
-.ph .lang-badge{display:inline-block;margin-top:8px;padding:3px 10px;border-radius:99px;font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:rgba(23,18,17,.12)}
-.ph #layerLight .lang-badge{background:rgba(255,246,242,.2)}
+.ph .hero-copy{max-width:min(680px,84vw)}
+.ph .hl-dark{font-size:clamp(1.5rem,3.2vw,2.65rem);font-weight:900;line-height:1.3;letter-spacing:-.01em;color:#000000;opacity:1;transition:opacity .18s ease,transform .18s ease}
+.ph .hl-light{font-size:clamp(2.8rem,7.8vw,6.4rem);font-weight:900;line-height:.98;letter-spacing:-.045em;color:#ffffff;text-transform:uppercase}
+.ph .hl-swap{opacity:.65;transform:translateY(4px)}
 .ph .string-svg{position:absolute;inset:0;width:100%;height:100%;z-index:8;pointer-events:none}
 .ph .badge{position:absolute;top:0;left:0;z-index:9;min-width:112px;height:64px;padding:0 18px;border-radius:18px;background:linear-gradient(145deg,#271e1c,#110d0c);color:#e9744d;display:flex;align-items:center;justify-content:center;text-align:center;font-size:.88rem;font-weight:900;letter-spacing:.06em;line-height:1;white-space:nowrap;box-shadow:0 22px 38px rgba(0,0,0,.35),inset 0 1px 1px rgba(255,255,255,.16);cursor:grab;touch-action:none;will-change:transform}
 .ph .badge:active{cursor:grabbing}
-.ph .hint-pill{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);z-index:20;padding:7px 15px;border-radius:99px;font-size:.74rem;font-weight:600;letter-spacing:.04em;background:rgba(0,0,0,.35);color:rgba(255,255,255,.85);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(8px);pointer-events:none;white-space:nowrap}
 .ph .tb{position:absolute;left:0;right:0;bottom:0;z-index:12}
 /* ticker */
 .tk{background:var(--cream2);border-bottom:1.5px solid var(--gold);overflow:hidden;white-space:nowrap;padding:16px 0}
@@ -228,7 +221,7 @@ footer small{display:block;margin-top:42px;font:500 10px var(--cin);letter-spaci
 <body>
 
 <header class="nav" id="nav">
-  <a class="logo" href="#top"><span>❀</span>Ethnic Boutique</a>
+  <a class="logo" href="#top"><span>❀</span>Rudra Fasion</a>
   <nav aria-label="Sections"><a href="#look">Lookbook</a><a href="#shop">Shop</a><a href="#contact">Visit</a></nav>
   <button id="nsv">♡ 0</button>
 </header>
@@ -237,21 +230,16 @@ footer small{display:block;margin-top:42px;font:500 10px var(--cin);letter-spaci
   <div class="hero-stage" id="heroStage" style="position:absolute;inset:0">
     <div class="layer" id="layerDark">
       <div class="hero-copy">
-        <div class="hl-dark" id="sloganDark">दुकानदारां रो भरोसेमंद थोक साथी</div>
-        <div class="lang-sub" id="subDark">दुकानदारां रो भरोसेमंद थोक साथी</div>
-        <div class="lang-badge" id="langTagDark">MARWARI</div>
+        <div class="hl-dark" id="sloganDark">दुकानदारां रो<br>भरोसेमंद थोक<br>साथी</div>
       </div>
     </div>
     <div class="layer" id="layerLight">
       <div class="hero-copy">
         <div class="hl-light">RUDRA<br>FASHION.</div>
-        <div class="lang-sub" id="subLight">दुकानदारां रो भरोसेमंद थोक साथी</div>
-        <div class="lang-badge" id="langTagLight">MARWARI</div>
       </div>
     </div>
-    <svg class="string-svg" aria-hidden="true"><line id="pendulumString" stroke="#171211" stroke-width="2" /></svg>
+    <svg class="string-svg" aria-hidden="true"><line id="pendulumString" stroke="#000000" stroke-width="2" /></svg>
     <div class="badge" id="pendulumBadge" role="button" aria-label="Swing the pendulum">SHOP NOW</div>
-    <div class="hint-pill">Grab &amp; drag the SHOP NOW badge</div>
   </div>
   <div class="tb"></div>
 </section>
@@ -286,11 +274,11 @@ footer small{display:block;margin-top:42px;font:500 10px var(--cin);letter-spaci
 <footer id="contact">
   <div class="tb flip"></div>
   <div class="fi2">
-    <div class="big zt">Ethnic Boutique</div>
+    <div class="big zt">Rudra Fasion</div>
     <div class="ty" id="ty">நன்றி</div>
     <p>Message us to ask about availability, sizes and prices. Visit the boutique and see the fabrics in person.</p>
     <a class="btn" id="fwa" href="#top">Chat with us</a>
-    <small>© ETHNIC BOUTIQUE</small>
+    <small>© Rudra Fasion</small>
   </div>
 </footer>
 
@@ -302,7 +290,7 @@ footer small{display:block;margin-top:42px;font:500 10px var(--cin);letter-spaci
 </aside>
 
 <div id="pd" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="pn">
-  <div class="pdh"><span>Ethnic Boutique</span><button id="px" class="btn ghost" style="padding:8px 16px">Close</button></div>
+  <div class="pdh"><span>Rudra Fasion</span><button id="px" class="btn ghost" style="padding:8px 16px">Close</button></div>
   <div class="pdb"><div class="fr arch pbig"><div class="fi" id="pimg"></div></div>
     <div class="pi"><small id="pc"></small><h2 id="pn"></h2><div class="pr" id="pp"></div><p id="pdsc"></p>
       <div class="pa"><button class="btn dk" id="psv">♡ Save</button><a class="btn line" id="penq" href="#contact">Enquire</a><button class="btn line" id="psh">Share</button></div>
@@ -385,30 +373,34 @@ addEventListener('scroll',()=>$('#nav').classList.toggle('sc',scrollY>60),{passi
 /* ===== pendulum hero ===== */
 (function(){
   const SHOP_SLOGANS=[
-    ["दुकानदारां रो भरोसेमंद थोक साथी","Marwari"],
-    ["கடை உரிமையாளர்களின் நம்பகமான மொத்த விற்பனை கூட்டாளி","Tamil"],
-    ["షాపు యజమానులకు నమ్మకమైన హోల్‌సేల్ భాగస్వామి","Telugu"],
-    ["ಅಂಗಡಿ ಮಾಲೀಕರ ನಂಬಿಕಸ್ಥ ಸಗಟು ಪಾಲುದಾರ","Kannada"],
-    ["കടയുടമകളുടെ വിശ്വസ്ത മൊത്തവ്യാപാര പങ്കാളി","Malayalam"],
-    ["दुकानदारों का भरोसेमंद थोक साझेदार","Hindi"],
-    ["Your trusted wholesale partner for shop owners","English"]
+    "दुकानदारां रो भरोसेमंद थोक साथी",
+    "கடை உரிமையாளர்களின் நம்பகமான மொத்த விற்பனை கூட்டாளி",
+    "షాపు యజమానులకు నమ్మకమైన హోల్‌సేల్ భాగస్వామి",
+    "ಅಂಗಡಿ ಮಾಲೀಕರ ನಂಬಿಕಸ್ಥ ಸಗಟು ಪಾಲುದಾರ",
+    "കടയുടമകളുടെ വിശ്വസ്ത മൊത്തവ്യാപാര പങ്കാളി",
+    "दुकानदारों का भरोसेमंद थोक साझेदार",
+    "Your trusted wholesale partner for shop owners"
   ];
   const g=id=>document.getElementById(id);
-  const sloganDark=g('sloganDark'),subDark=g('subDark'),subLight=g('subLight'),tagD=g('langTagDark'),tagL=g('langTagLight');
+  const sloganDark=g('sloganDark');
   const stage=g('heroStage'),layerDark=g('layerDark'),layerLight=g('layerLight'),stringLine=g('pendulumString'),badge=g('pendulumBadge'),hero=g('top');
   let sloganIdx=0,prevSign=0,lastSwap=0;
 
+  function breakEvery3Words(str){
+    const words=String(str).trim().split(/\s+/);
+    const lines=[];
+    for(let i=0;i<words.length;i+=3){
+      lines.push(words.slice(i,i+3).map(esc).join(' '));
+    }
+    return lines.join('<br>');
+  }
+
   function applySlogan(n){
     sloganIdx=((n%SHOP_SLOGANS.length)+SHOP_SLOGANS.length)%SHOP_SLOGANS.length;
-    const [text,lang]=SHOP_SLOGANS[sloganIdx];
     sloganDark.classList.add('hl-swap');
-    subDark.classList.add('fade');subLight.classList.add('fade');
     setTimeout(()=>{
-      sloganDark.textContent=text;
-      subDark.textContent=text;subLight.textContent=text;
-      tagD.textContent=lang;tagL.textContent=lang;
+      sloganDark.innerHTML=breakEvery3Words(SHOP_SLOGANS[sloganIdx]);
       sloganDark.classList.remove('hl-swap');
-      subDark.classList.remove('fade');subLight.classList.remove('fade');
     },140);
   }
   function cycle(){
@@ -501,7 +493,7 @@ $('#drclr').onclick=()=>{saved.clear();persist();render();renderDrawer()};
 $('#drsend').onclick=()=>{
   const l=ITEMS.filter(i=>saved.has(K(i)));
   if(!l.length){toast('Save a few pieces first');return}
-  window.open(waLink('Hi Ethnic Boutique! My shortlist:\n'+l.map(i=>'- '+i.name+' ('+i.label+(i.price?', '+i.price:'')+')').join('\n')+'\nCould you share availability and prices?'),'_blank','noopener');
+  window.open(waLink('Hi Rudra Fasion! My shortlist:\n'+l.map(i=>'- '+i.name+' ('+i.label+(i.price?', '+i.price:'')+')').join('\n')+'\nCould you share availability and prices?'),'_blank','noopener');
 };
 
 /* ===== product ===== */
@@ -518,7 +510,7 @@ function closePd(){$('#pd').classList.remove('show');$('#pd').setAttribute('aria
 $('#px').onclick=closePd;
 $('#psv').onclick=()=>{if(cur)toggleSave(cur)};
 $('#penq').onclick=e=>{closePd();if(WHATSAPP_NUMBER&&cur){e.preventDefault();window.open(waLink('Hi, I am interested in "'+cur.name+'" ('+cur.label+').'),'_blank','noopener')}};
-$('#psh').onclick=async()=>{const d={title:cur.name,text:cur.name+' at Ethnic Boutique',url:location.href};try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(d.url);toast('Link copied')}}catch(e){}};
+$('#psh').onclick=async()=>{const d={title:cur.name,text:cur.name+' at Rudra Fasion',url:location.href};try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(d.url);toast('Link copied')}}catch(e){}};
 addEventListener('keydown',e=>{if(e.key==='Escape'){closePd();closeDr()}if(e.key==='Enter'){const o=e.target.closest&&e.target.closest('.cd');if(o)o.click()}});
 
 /* ===== global clicks ===== */
@@ -529,7 +521,7 @@ document.addEventListener('click',e=>{
   const o=e.target.closest('[data-o]');if(o){closeDr();openPd(ITEMS[o.dataset.o]);return}
   const c=e.target.closest('#chips [data-c]');if(c){setCat(c.dataset.c,false)}
 });
-$('#fwa').onclick=e=>{if(WHATSAPP_NUMBER){e.preventDefault();window.open(waLink('Hi Ethnic Boutique!'),'_blank','noopener')}};
+$('#fwa').onclick=e=>{if(WHATSAPP_NUMBER){e.preventDefault();window.open(waLink('Hi Rudra Fasion!'),'_blank','noopener')}};
 
 /* ===== load ===== */
 watch();
