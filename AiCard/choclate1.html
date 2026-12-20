@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ooty's Legendary Handmade Chocolates</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #d9a75a;
+    --gold-light: #f3d28e;
+    --cocoa-dark: #160c07;
+    --cocoa-mid: #2b180e;
+    --choco-stream: #4e2715;
+    --choco-highlight: #8d4e2a;
+    --cream: #f8efe4;
+    --glass-bg: rgba(28, 16, 10, 0.58);
+    --glass-border: rgba(217, 167, 90, 0.28);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    font-family: "Inter", sans-serif;
+    background: var(--cocoa-dark);
+    color: var(--cream);
+    user-select: none; -webkit-user-select: none;
+  }
+
+  /* ---------- Fullscreen Stage & Misty Nilgiri Backdrop ---------- */
+  .stage {
+    position: relative; width: 100%; height: 100%; overflow: hidden;
+    background:
+      radial-gradient(circle at 75% 22%, rgba(255, 224, 178, 0.28), transparent 42%),
+      linear-gradient(180deg, #98a995 0%, #5c7557 34%, #2e452d 62%, #1d120b 100%);
+  }
+
+  /* Animated tea-garden hills SVG layer */
+  .hills-layer {
+    position: absolute; inset: -20px; width: calc(100% + 40px); height: calc(100% + 40px);
+    pointer-events: none; transition: transform 0.25s ease-out;
+    z-index: 1;
+  }
+
+  /* Drifting morning mist */
+  .mist {
+    position: absolute; left: -20%; width: 140%; height: 42%;
+    background: radial-gradient(ellipse at center, rgba(248, 240, 228, 0.22) 0%, transparent 70%);
+    filter: blur(28px); pointer-events: none; z-index: 2;
+    animation: driftMist 18s ease-in-out infinite alternate;
+  }
+  .mist-1 { top: 20%; }
+  .mist-2 { top: 38%; opacity: 0.65; animation-duration: 24s; animation-direction: alternate-reverse; }
+
+  @keyframes driftMist {
+    from { transform: translateX(-4%); }
+    to { transform: translateX(4%); }
+  }
+
+  /* Wooden tabletop at bottom */
+  .table-surface {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 34%;
+    background:
+      repeating-linear-gradient(92deg, rgba(0,0,0,0.08) 0px, rgba(0,0,0,0.08) 2px, transparent 2px, transparent 28px),
+      linear-gradient(180deg, #4f311f 0%, #341d11 45%, #1c0f08 100%);
+    box-shadow: 0 -20px 60px rgba(0,0,0,0.55);
+    z-index: 3;
+  }
+
+  /* ---------- Top Glass Navigation ---------- */
+  .topbar {
+    position: fixed; top: 18px; left: 50%; transform: translateX(-50%);
+    width: min(1160px, calc(100vw - 32px));
+    padding: 12px 22px; border-radius: 14px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    display: flex; align-items: center; justify-content: space-between;
+    z-index: 40; box-shadow: 0 18px 40px rgba(0,0,0,0.38);
+  }
+  .brand { display: flex; flex-direction: column; }
+  .brand strong { font-size: 0.95rem; letter-spacing: 0.1em; color: var(--cream); }
+  .brand span { font-size: 0.68rem; letter-spacing: 0.16em; color: var(--gold); opacity: 0.85; }
+  .nav-links { display: flex; gap: 22px; align-items: center; }
+  .nav-links a {
+    font-size: 0.78rem; font-weight: 600; letter-spacing: 0.06em;
+    color: rgba(248, 239, 228, 0.85); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+  .order-btn {
+    padding: 10px 18px; border-radius: 8px; border: 0; cursor: pointer;
+    background: linear-gradient(135deg, #e7ba6d, #b88235);
+    color: #1c1008; font-weight: 800; font-size: 0.74rem; letter-spacing: 0.08em;
+    box-shadow: 0 8px 20px rgba(217, 167, 90, 0.3);
+    transition: transform 0.2s;
+  }
+  .order-btn:hover { transform: translateY(-1px); }
+
+  /* ---------- Left Hero Copy ---------- */
+  .hero-copy {
+    position: absolute; left: clamp(22px, 6vw, 84px); top: 27%;
+    max-width: 460px; z-index: 20; pointer-events: none;
+  }
+  .eyebrow {
+    font-size: clamp(1rem, 2vw, 1.35rem); font-weight: 700;
+    letter-spacing: 0.08em; color: var(--gold-light); margin-bottom: 6px;
+    text-shadow: 0 4px 18px rgba(0,0,0,0.5);
+  }
+  .hero-copy h1 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(2.6rem, 5.2vw, 4.4rem); line-height: 0.96;
+    font-weight: 800; color: var(--cream);
+    text-shadow: 0 12px 30px rgba(0,0,0,0.55);
+  }
+  .subtitle {
+    margin-top: 14px; font-size: 0.98rem; color: rgba(248, 239, 228, 0.9);
+    text-shadow: 0 4px 14px rgba(0,0,0,0.65);
+  }
+  .badge-card {
+    margin-top: 24px; display: inline-flex; align-items: center; gap: 12px;
+    padding: 10px 16px; border-radius: 12px;
+    background: var(--glass-bg); border: 1px solid var(--glass-border);
+    backdrop-filter: blur(10px);
+  }
+  .badge-icon {
+    width: 38px; height: 38px; border-radius: 50%;
+    border: 1.5px solid var(--gold); display: grid; place-items: center;
+    font-size: 1.1rem; color: var(--gold-light);
+  }
+  .badge-card div small { display: block; font-size: 0.65rem; letter-spacing: 0.08em; opacity: 0.8; }
+
+  /* ---------- Interactive Canvas (Ladle, Pour, Steam & Chocolate Mound) ---------- */
+  #chocoCanvas {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    z-index: 10; cursor: grab; touch-action: none;
+  }
+  #chocoCanvas:active { cursor: grabbing; }
+
+  /* ---------- Tap to Unwrap Floating Pill ---------- */
+  .unwrap-pill {
+    position: absolute; left: 58%; top: 52%; z-index: 25;
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 16px; border-radius: 12px;
+    background: var(--glass-bg); border: 1px solid var(--glass-border);
+    backdrop-filter: blur(12px); cursor: pointer;
+    box-shadow: 0 14px 32px rgba(0,0,0,0.45);
+    transition: transform 0.2s, border-color 0.2s;
+  }
+  .unwrap-pill:hover { transform: scale(1.05); border-color: var(--gold-light); }
+  .unwrap-pill strong { display: block; font-size: 0.72rem; letter-spacing: 0.06em; color: var(--cream); }
+  .unwrap-pill span { font-size: 0.62rem; color: var(--gold-light); letter-spacing: 0.06em; }
+
+  /* ---------- Right Side Flavor Wheel ---------- */
+  .flavor-wheel {
+    position: fixed; right: 24px; top: 50%; transform: translateY(-48%);
+    display: flex; flex-direction: column; gap: 14px; z-index: 30;
+  }
+  .flavor-item {
+    display: flex; align-items: center; justify-content: flex-end; gap: 10px;
+    cursor: pointer; opacity: 0.82; transition: opacity 0.2s, transform 0.2s;
+  }
+  .flavor-item:hover, .flavor-item.active { opacity: 1; transform: translateX(-6px); }
+  .flavor-item span {
+    font-size: 0.74rem; font-weight: 600; color: var(--cream);
+    text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+  }
+  .flavor-dot {
+    width: 44px; height: 44px; border-radius: 50%;
+    border: 2px solid var(--glass-border);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.45);
+    display: grid; place-items: center; font-size: 1.1rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .flavor-item.active .flavor-dot {
+    border-color: var(--gold-light);
+    transform: scale(1.1);
+  }
+
+  /* ---------- Bottom Drizzle Slider ---------- */
+  .slider-panel {
+    position: fixed; bottom: 52px; left: 50%; transform: translateX(-50%);
+    width: min(440px, calc(100vw - 32px));
+    padding: 14px 22px 18px; border-radius: 14px;
+    background: var(--glass-bg); border: 1px solid var(--glass-border);
+    backdrop-filter: blur(14px); z-index: 35;
+    text-align: center; box-shadow: 0 18px 40px rgba(0,0,0,0.5);
+  }
+  .slider-label {
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em;
+    color: var(--cream); margin-bottom: 12px;
+  }
+  .drizzle-range {
+    -webkit-appearance: none; appearance: none;
+    width: 100%; height: 6px; border-radius: 99px;
+    background: linear-gradient(90deg, var(--gold) 0%, rgba(255,255,255,0.2) 100%);
+    outline: none; cursor: pointer;
+  }
+  .drizzle-range::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none;
+    width: 30px; height: 30px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #f6da9b, #9e6c24);
+    border: 2px solid #fff3d6;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.55); cursor: grab;
+  }
+
+  /* Footer hint */
+  .hint-bar {
+    position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
+    padding: 6px 16px; border-radius: 99px;
+    font-size: 0.72rem; font-weight: 600; color: var(--gold-light);
+    background: rgba(18, 10, 6, 0.72); border: 1px solid var(--glass-border);
+    z-index: 35; white-space: nowrap;
+  }
+
+  /* ---------- Unwrap Modal ---------- */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(10, 5, 3, 0.76);
+    backdrop-filter: blur(8px); z-index: 100;
+    display: none; place-items: center; padding: 20px;
+  }
+  .modal-backdrop.open { display: grid; }
+  .truffle-card {
+    width: min(380px, 92vw); padding: 30px 26px; border-radius: 22px;
+    background: linear-gradient(160deg, #2d180e, #150b06);
+    border: 1px solid var(--gold); text-align: center;
+    box-shadow: 0 30px 70px rgba(0,0,0,0.75);
+  }
+  .truffle-orb {
+    width: 96px; height: 96px; border-radius: 50%; margin: 0 auto 18px;
+    background: radial-gradient(circle at 32% 30%, #7d4525, #2b1409 70%, #140803);
+    box-shadow: 0 18px 36px rgba(0,0,0,0.6), inset 0 2px 12px rgba(255,220,170,0.25);
+    display: grid; place-items: center; font-size: 2.2rem;
+    animation: popIn 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @keyframes popIn {
+    from { transform: scale(0.4) rotate(-25deg); opacity: 0; }
+    to { transform: scale(1) rotate(0); opacity: 1; }
+  }
+  .truffle-card h2 { font-family: "Playfair Display", serif; font-size: 1.6rem; color: var(--gold-light); }
+  .truffle-card p { margin: 10px 0 20px; font-size: 0.9rem; line-height: 1.5; color: rgba(248,239,228,0.85); }
+
+  @media (max-width: 820px) {
+    .nav-links { display: none; }
+    .hero-copy { top: 15%; }
+    .flavor-wheel { display: none; }
+    .unwrap-pill { left: auto; right: 18px; top: 44%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stage" id="stage">
+  <!-- Misty Nilgiri Tea Hills SVG -->
+  <svg class="hills-layer" id="hillsLayer" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+    <path d="M0,430 Q260,300 540,390 T1100,340 T1440,380 L1440,900 L0,900 Z" fill="#5e7657" opacity="0.65"/>
+    <path d="M0,500 Q300,360 660,460 T1240,420 T1440,460 L1440,900 L0,900 Z" fill="#3f5b3a" opacity="0.82"/>
+    <path d="M0,560 Q360,440 720,520 T1440,480 L1440,900 L0,900 Z" fill="#2b4228"/>
+    <path d="M0,610 Q280,530 620,600 T1440,560 L1440,900 L0,900 Z" fill="#1e311c"/>
+  </svg>
+
+  <div class="mist mist-1"></div>
+  <div class="mist mist-2"></div>
+  <div class="table-surface"></div>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="brand">
+      <strong>OOTY CHOCOLATES</strong>
+      <span>ESTD. 1935</span>
+    </div>
+    <nav class="nav-links">
+      <a href="#factory">THE FACTORY</a>
+      <a href="#flavors">FLAVORS</a>
+      <a href="#cocoa">NILGIRI TEA &amp; COCOA</a>
+      <a href="#shop">SHOP FRESH</a>
+    </nav>
+    <button class="order-btn" id="orderBtn">ORDER ASSORTMENT</button>
+  </header>
+
+  <!-- Left Hero Headline -->
+  <section class="hero-copy">
+    <div class="eyebrow">OOTY'S LEGENDARY</div>
+    <h1>HANDMADE<br>CHOCOLATES</h1>
+    <p class="subtitle" id="flavorSubtitle">Freshly Crafted in the Misty Nilgiri Hills</p>
+    <div class="badge-card">
+      <div class="badge-icon">❦</div>
+      <div>
+        <strong style="font-size:0.76rem;letter-spacing:0.06em;">100% HANDMADE</strong>
+        <small>NILGIRIS, INDIA • SINCE 1935</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- Realistic Interactive Canvas -->
+  <canvas id="chocoCanvas"></canvas>
+
+  <!-- Tap to Unwrap CTA -->
+  <button class="unwrap-pill" id="unwrapBtn">
+    <span style="font-size:1.3rem;">🎁</span>
+    <div style="text-align:left;">
+      <strong>TAP TO UNWRAP A TRUFFLE</strong>
+      <span>• LIVE INTERACTIVE ANIMATION</span>
+    </div>
+  </button>
+
+  <!-- Right Side Flavor Selector -->
+  <aside class="flavor-wheel" id="flavorWheel"></aside>
+
+  <!-- Bottom Drizzle Control -->
+  <div class="slider-panel">
+    <div class="slider-label">◄ SLIDE TO DRIZZLE MOLTEN CHOCOLATE ►</div>
+    <input type="range" min="0" max="100" value="65" class="drizzle-range" id="drizzleSlider" />
+  </div>
+
+  <div class="hint-bar">Interactive Theme 01: The Artisanal Pour — Drag the copper ladle or slide to drizzle</div>
+</div>
+
+<!-- Unwrapped Truffle Modal -->
+<div class="modal-backdrop" id="truffleModal">
+  <div class="truffle-card">
+    <div class="truffle-orb" id="modalIcon">🍫</div>
+    <h2 id="modalTitle">Dark Fudge Truffle</h2>
+    <p id="modalDesc">Slow-tempered single-origin Nilgiri cocoa folded with fresh hill cream and hand-dusted in velvety cocoa powder.</p>
+    <button class="order-btn" id="closeModalBtn" style="padding:12px 28px;">SAVOUR &amp; CLOSE</button>
+  </div>
+</div>
+
+<script>
+const FLAVORS = [
+  { name: "Roasted Almond", icon: "🌰", stream: "#5c2e16", highlight: "#9e5932", desc: "Crunchy Nilgiri roasted almonds enrobed in silky dark milk chocolate." },
+  { name: "Dark Fudge", icon: "🍫", stream: "#34160a", highlight: "#6e3820", desc: "Rich 70% single-origin fudge melted slowly for a glossy velvet finish." },
+  { name: "Coffee Truffle", icon: "☕", stream: "#4a2513", highlight: "#8b5030", desc: "Infused with aromatic South Indian filter coffee and dark cocoa ganache." },
+  { name: "Fruit & Nut", icon: "🍇", stream: "#592817", highlight: "#a35334", desc: "Sun-dried raisins, cashews, and berries suspended in tempered chocolate." },
+  { name: "White Coconut", icon: "🥥", stream: "#e8d7bd", highlight: "#fff7e8", desc: "Creamy cocoa butter blended with toasted coastal coconut flakes." }
+];
+
+let activeFlavor = FLAVORS[1];
+const wheelEl = document.getElementById("flavorWheel");
+const subtitleEl = document.getElementById("flavorSubtitle");
+
+// Populate flavor selector
+FLAVORS.forEach((f, idx) => {
+  const item = document.createElement("div");
+  item.className = "flavor-item" + (idx === 1 ? " active" : "");
+  item.innerHTML = `<span>${f.name}</span><div class="flavor-dot" style="background:radial-gradient(circle at 30% 30%, ${f.highlight}, ${f.stream})">${f.icon}</div>`;
+  item.addEventListener("click", () => {
+    document.querySelectorAll(".flavor-item").forEach(el => el.classList.remove("active"));
+    item.classList.add("active");
+    activeFlavor = f;
+    subtitleEl.textContent = `${f.name} — Freshly Crafted in the Misty Nilgiri Hills`;
+  });
+  wheelEl.appendChild(item);
+});
+
+// Canvas setup
+const canvas = document.getElementById("chocoCanvas");
+const ctx = canvas.getContext("2d");
+const slider = document.getElementById("drizzleSlider");
+const hillsLayer = document.getElementById("hillsLayer");
+
+let W = canvas.width = window.innerWidth;
+let H = canvas.height = window.innerHeight;
+
+window.addEventListener("resize", () => {
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+});
+
+// Ladle state
+let ladleX = W * 0.52;
+let targetLadleX = W * 0.52;
+let ladleY = H * 0.19;
+let isDragging = false;
+let time = 0;
+
+// Steam particles & splash droplets
+const steams = [];
+const drops = [];
+
+function spawnSteam(x, y) {
+  steams.push({
+    x: x + (Math.random() - 0.5) * 90,
+    y: y + (Math.random() - 0.5) * 14,
+    vx: (Math.random() - 0.5) * 0.4,
+    vy: -0.6 - Math.random() * 0.7,
+    r: 14 + Math.random() * 20,
+    a: 0.24
+  });
+}
+
+function spawnDrop(x, y) {
+  drops.push({
+    x, y,
+    vx: (Math.random() - 0.5) * 3.4,
+    vy: -1.5 - Math.random() * 2.5,
+    r: 2.5 + Math.random() * 4,
+    a: 1
+  });
+}
+
+// Pointer events for dragging ladle + hills parallax
+canvas.addEventListener("pointerdown", e => {
+  isDragging = true;
+  targetLadleX = Math.max(W * 0.22, Math.min(W * 0.82, e.clientX));
+});
+window.addEventListener("pointermove", e => {
+  const px = (e.clientX / W - 0.5) * -18;
+  const py = (e.clientY / H - 0.5) * -10;
+  hillsLayer.style.transform = `translate3d(${px}px, ${py}px, 0)`;
+  if (isDragging) {
+    targetLadleX = Math.max(W * 0.22, Math.min(W * 0.82, e.clientX));
+  }
+});
+window.addEventListener("pointerup", () => { isDragging = false; });
+
+function drawSlateAndChocolates(cx, baseY) {
+  // Slate board shadow
+  ctx.fillStyle = "rgba(0,0,0,0.52)";
+  ctx.beginPath();
+  ctx.ellipse(cx, baseY + 34, 240, 44, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Slate stone platter
+  ctx.fillStyle = "#26282a";
+  ctx.beginPath();
+  ctx.moveTo(cx - 210, baseY + 12);
+  ctx.lineTo(cx - 140, baseY - 24);
+  ctx.lineTo(cx + 150, baseY - 24);
+  ctx.lineTo(cx + 225, baseY + 14);
+  ctx.lineTo(cx + 185, baseY + 38);
+  ctx.lineTo(cx - 190, baseY + 36);
+  ctx.closePath();
+  ctx.fill();
+
+  // Handmade chocolate fudge blocks
+  const blocks = [
+    { x: cx - 120, y: baseY - 12, w: 68, h: 40, rot: -0.08 },
+    { x: cx - 58,  y: baseY - 28, w: 72, h: 42, rot: 0.05 },
+    { x: cx + 10,  y: baseY - 20, w: 76, h: 44, rot: -0.04 },
+    { x: cx - 22,  y: baseY - 54, w: 70, h: 38, rot: 0.09 }
+  ];
+  blocks.forEach(b => {
+    ctx.save();
+    ctx.translate(b.x, b.y);
+    ctx.rotate(b.rot);
+    const g = ctx.createLinearGradient(-b.w/2, -b.h/2, b.w/2, b.h/2);
+    g.addColorStop(0, "#633822");
+    g.addColorStop(1, "#2a140a");
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.roundRect(-b.w/2, -b.h/2, b.w, b.h, 6);
+    ctx.fill();
+    ctx.strokeStyle = "rgba(255,220,180,0.14)";
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    ctx.restore();
+  });
+
+  // Hand-rolled truffles on the right
+  const truffles = [
+    { x: cx + 115, y: baseY - 4, r: 26 },
+    { x: cx + 158, y: baseY + 6, r: 22 },
+    { x: cx + 92,  y: baseY + 14, r: 20 }
+  ];
+  truffles.forEach(t => {
+    const tg = ctx.createRadialGradient(t.x - 8, t.y - 8, 4, t.x, t.y, t.r);
+    tg.addColorStop(0, "#7c472b");
+    tg.addColorStop(0.7, "#3e2011");
+    tg.addColorStop(1, "#1e0d06");
+    ctx.fillStyle = tg;
+    ctx.beginPath();
+    ctx.arc(t.x, t.y, t.r, 0, Math.PI * 2);
+    ctx.fill();
+  });
+
+  // Glossy molten puddle on top of mound
+  const flow = slider.value / 100;
+  const pg = ctx.createRadialGradient(ladleX, baseY - 38, 6, ladleX, baseY - 32, 65 + flow * 36);
+  pg.addColorStop(0, activeFlavor.highlight);
+  pg.addColorStop(0.55, activeFlavor.stream);
+  pg.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.fillStyle = pg;
+  ctx.beginPath();
+  ctx.ellipse(ladleX, baseY - 22, 62 + flow * 34, 24 + flow * 8, 0, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+function drawCopperLadle(x, y, tilt) {
+  ctx.save();
+  ctx.translate(x + 48, y);
+  ctx.rotate(tilt);
+
+  // Ladle handle
+  const hg = ctx.createLinearGradient(0, -10, 140, -120);
+  hg.addColorStop(0, "#8f4d28");
+  hg.addColorStop(0.5, "#d88a55");
+  hg.addColorStop(1, "#5c2f15");
+  ctx.strokeStyle = hg;
+  ctx.lineWidth = 14;
+  ctx.lineCap = "round";
+  ctx.beginPath();
+  ctx.moveTo(20, -25);
+  ctx.lineTo(190, -170);
+  ctx.stroke();
+
+  // Hammered copper bowl
+  const bg = ctx.createRadialGradient(-18, -22, 10, 0, 0, 68);
+  bg.addColorStop(0, "#e69f6b");
+  bg.addColorStop(0.45, "#a9582e");
+  bg.addColorStop(1, "#441f0d");
+  ctx.fillStyle = bg;
+  ctx.beginPath();
+  ctx.arc(0, 0, 64, 0.15, Math.PI + 0.55);
+  ctx.closePath();
+  ctx.fill();
+
+  // Inside molten chocolate lip
+  ctx.fillStyle = activeFlavor.stream;
+  ctx.beginPath();
+  ctx.ellipse(-6, -4, 54, 15, -0.22, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.restore();
+}
+
+function loop() {
+  time += 0.045;
+  ctx.clearRect(0, 0, W, H);
+
+  const flow = slider.value / 100;
+  ladleX += (targetLadleX - ladleX) * 0.1;
+  const centerX = W * 0.5;
+  const baseY = H * 0.72;
+
+  // Draw slate board & chocolates
+  drawSlateAndChocolates(centerX, baseY);
+
+  // Draw glossy molten chocolate stream
+  if (flow > 0.04) {
+    const streamW = 6 + flow * 22;
+    const sway = Math.sin(time * 2.4) * (4 + flow * 6);
+    const pourTopY = ladleY + 26;
+    const pourBotY = baseY - 26;
+
+    // Main chocolate ribbon
+    const sg = ctx.createLinearGradient(ladleX - streamW, 0, ladleX + streamW, 0);
+    sg.addColorStop(0, activeFlavor.stream);
+    sg.addColorStop(0.4, activeFlavor.highlight);
+    sg.addColorStop(0.75, activeFlavor.stream);
+    sg.addColorStop(1, "#1e0d06");
+
+    ctx.fillStyle = sg;
+    ctx.beginPath();
+    ctx.moveTo(ladleX - streamW * 0.65, pourTopY);
+    ctx.bezierCurveTo(
+      ladleX - streamW * 0.5 + sway, pourTopY + 120,
+      ladleX - streamW * 0.35 - sway, pourBotY - 120,
+      ladleX - streamW * 0.85, pourBotY
+    );
+    ctx.lineTo(ladleX + streamW * 0.85, pourBotY);
+    ctx.bezierCurveTo(
+      ladleX + streamW * 0.35 - sway, pourBotY - 120,
+      ladleX + streamW * 0.5 + sway, pourTopY + 120,
+      ladleX + streamW * 0.65, pourTopY
+    );
+    ctx.closePath();
+    ctx.fill();
+
+    // Specular liquid sheen highlight
+    ctx.strokeStyle = "rgba(255, 240, 220, 0.28)";
+    ctx.lineWidth = Math.max(1.5, streamW * 0.16);
+    ctx.beginPath();
+    ctx.moveTo(ladleX - streamW * 0.18, pourTopY + 10);
+    ctx.bezierCurveTo(
+      ladleX + sway * 0.7, pourTopY + 120,
+      ladleX - sway * 0.7, pourBotY - 120,
+      ladleX - streamW * 0.1, pourBotY - 10
+    );
+    ctx.stroke();
+
+    if (Math.random() < flow * 0.45) spawnSteam(ladleX, pourBotY - 8);
+    if (Math.random() < flow * 0.32) spawnDrop(ladleX, pourBotY - 10);
+  }
+
+  // Update & draw steam
+  for (let i = steams.length - 1; i >= 0; i--) {
+    const s = steams[i];
+    s.x += s.vx + Math.sin(time + i) * 0.25;
+    s.y += s.vy;
+    s.r += 0.35;
+    s.a -= 0.0024;
+    if (s.a <= 0) { steams.splice(i, 1); continue; }
+    ctx.fillStyle = `rgba(255, 245, 232, ${s.a})`;
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Update & draw droplets
+  for (let i = drops.length - 1; i >= 0; i--) {
+    const d = drops[i];
+    d.vy += 0.24;
+    d.x += d.vx;
+    d.y += d.vy;
+    d.a -= 0.025;
+    if (d.a <= 0) { drops.splice(i, 1); continue; }
+    ctx.globalAlpha = d.a;
+    ctx.fillStyle = activeFlavor.highlight;
+    ctx.beginPath();
+    ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.globalAlpha = 1;
+  }
+
+  // Draw copper ladle tilted based on drizzle slider
+  const tilt = -0.35 - flow * 0.48;
+  drawCopperLadle(ladleX, ladleY, tilt);
+
+  requestAnimationFrame(loop);
+}
+
+requestAnimationFrame(loop);
+
+// Modal interactions
+const modal = document.getElementById("truffleModal");
+document.getElementById("unwrapBtn").addEventListener("click", () => {
+  document.getElementById("modalIcon").textContent = activeFlavor.icon;
+  document.getElementById("modalTitle").textContent = `${activeFlavor.name} Truffle`;
+  document.getElementById("modalDesc").textContent = activeFlavor.desc;
+  modal.classList.add("open");
+});
+document.getElementById("closeModalBtn").addEventListener("click", () => modal.classList.remove("open"));
+modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("open"); });
+document.getElementById("orderBtn").addEventListener("click", () => {
+  document.getElementById("modalIcon").textContent = "🎁";
+  document.getElementById("modalTitle").textContent = "Ooty Heritage Assortment";
+  document.getElementById("modalDesc").textContent = "Includes all 5 signature handmade varieties freshly packed in the misty Nilgiri Hills.";
+  modal.classList.add("open");
+});
+</script>
+</body>
+</html>
